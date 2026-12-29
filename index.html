@@ -3,633 +3,1302 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ciao & Grüezi! Italy + Switzerland 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mom's Retirement Adventure · Italy & Switzerland 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --lake:#1f6f8b; --lake-dark:#0f3e52; --alp:#e8f1f5; --sun:#ffb347; --terra:#d9643a;
-    --swiss:#d52b1e; --ink:#1d2a33; --paper:#fffdf8; --leaf:#4f8a5b;
-    --shadow:0 18px 40px -18px rgba(15,62,82,.45);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Poppins',sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden}
-  h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
-  a{color:var(--lake);font-weight:600}
-  img{display:block;max-width:100%}
+:root{
+  --gold:#d9b66b; --ink:#2b2824; --lake:#1f6f8b; --lake-d:#0f3e52; --terra:#c8553d;
+  --sun:#e8a33d; --paper:#fbf6ec; --leaf:#4f7f63; --cover:#173a33;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#15232b;font-family:'Lora',Georgia,serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
 
-  /* NAV */
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;
-      padding:10px;background:rgba(255,253,248,.82);backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(0,0,0,.08)}
-  nav a{text-decoration:none;color:var(--ink);font-size:.85rem;padding:6px 14px;border-radius:999px;transition:.25s}
-  nav a:hover{background:var(--lake);color:#fff}
+/* ---------- STAGE ---------- */
+#bgphoto{position:fixed;inset:-60px;background:center/cover no-repeat;filter:blur(22px) brightness(.42) saturate(1.25);transform:scale(1.05);transition:background-image 1.2s}
+#bgveil{position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
+#stage{position:fixed;left:0;right:0;top:0;bottom:84px}
+#scaler{position:absolute;left:50%;top:50%;width:1040px;height:720px;transform-origin:center center}
+#book{position:relative;width:100%;height:100%;perspective:2800px;transition:transform .85s cubic-bezier(.645,.045,.355,1);cursor:pointer}
+#book.single{perspective:2000px}
 
-  /* HERO */
-  .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
-  .hero .bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
-  .hero .bg div{background-size:cover;background-position:center;animation:zoom 22s ease-in-out infinite alternate}
-  .hero .bg div:nth-child(2){animation-delay:-11s}
-  @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,45,.35),rgba(10,30,45,.65))}
-  .hero-content{position:relative;z-index:2;padding:110px 20px 60px;max-width:900px}
-  .flags{font-size:2.6rem;letter-spacing:.3rem;animation:bob 3s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(-8px)}}
-  .hero h1{font-size:clamp(2.8rem,7vw,5.6rem);margin:.2em 0;text-shadow:0 6px 30px rgba(0,0,0,.4)}
-  .hero h1 em{color:var(--sun)}
-  .hero .tag{font-family:'Caveat',cursive;font-size:clamp(1.6rem,3vw,2.3rem);color:#ffe7c2}
-  .dates{display:inline-block;margin-top:18px;padding:10px 26px;border:2px solid #fff;border-radius:999px;font-weight:600;letter-spacing:.08em}
-  .countdown{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
-  .countdown div{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);
-                 border-radius:18px;padding:14px 18px;min-width:92px}
-  .countdown b{display:block;font-size:2.2rem;font-family:'Playfair Display',serif}
-  .countdown span{font-size:.75rem;text-transform:uppercase;letter-spacing:.15em}
-  .scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:#fff;font-size:1.8rem;animation:bob 2s infinite}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;
+       transition:transform .95s cubic-bezier(.645,.045,.355,1)}
+.single .sheet{left:0;width:100%}
+.sheet.flipped{transform:rotateY(-180deg)}
+.single .sheet.flipped{opacity:0;transition:transform .95s cubic-bezier(.645,.045,.355,1),opacity .25s .7s}
+.noanim,.noanim .sheet{transition:none!important}
 
-  section{padding:90px 6vw}
-  .eyebrow{font-family:'Caveat',cursive;color:var(--terra);font-size:1.7rem}
-  .section-title{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:14px}
-  .center{text-align:center}
-  .lead{max-width:720px;margin:0 auto 40px;font-size:1.05rem;color:#4a5a66}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper)}
+.front{border-radius:0 5px 5px 0;box-shadow:1px 0 0 #e9e0cc,2px 0 0 #d9ceb6,3px 0 0 #ece4d2,4px 0 0 #d4c8ae,5px 0 0 #e7dec9,10px 12px 30px rgba(0,0,0,.45)}
+.back{transform:rotateY(180deg);border-radius:5px 0 0 5px;box-shadow:-1px 0 0 #e9e0cc,-2px 0 0 #d9ceb6,-3px 0 0 #ece4d2,-4px 0 0 #d4c8ae,-5px 0 0 #e7dec9,-10px 12px 30px rgba(0,0,0,.45)}
 
-  /* ROUTE */
-  .route{background:linear-gradient(135deg,var(--alp),#fff)}
-  .route-line{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:30px auto 0;position:relative;flex-wrap:wrap;gap:20px}
-  .route-line::before{content:"";position:absolute;top:44px;left:6%;right:6%;border-top:4px dashed var(--lake);z-index:0}
-  .stop{position:relative;z-index:1;text-align:center;flex:1;min-width:120px}
-  .stop .dot{width:88px;height:88px;margin:0 auto 10px;border-radius:50%;background-size:cover;background-position:center;
-             border:5px solid #fff;box-shadow:var(--shadow);transition:.3s}
-  .stop:hover .dot{transform:scale(1.12) rotate(-4deg)}
-  .stop b{display:block;font-family:'Playfair Display',serif;font-size:1.15rem}
-  .stop small{color:#61717c}
-  .plane{position:absolute;top:28px;font-size:1.7rem;z-index:2;animation:fly 9s linear infinite}
-  @keyframes fly{from{left:4%}to{left:92%}}
-  .stats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:60px}
-  .stat{background:#fff;border-radius:20px;padding:20px 26px;box-shadow:var(--shadow);text-align:center;min-width:150px}
-  .stat b{display:block;font-size:2rem;color:var(--lake);font-family:'Playfair Display',serif}
+/* ---------- PAGE BASE ---------- */
+.page{position:absolute;inset:0;overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 15%,rgba(255,255,255,.6),transparent 40%),
+    radial-gradient(circle at 80% 90%,rgba(214,196,160,.25),transparent 45%),
+    var(--paper)}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50}
+.pg-right::after{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.06) 4%,transparent 10%)}
+.pg-left::after{background:linear-gradient(270deg,rgba(0,0,0,.22),rgba(0,0,0,.06) 4%,transparent 10%)}
+.single .pg-right::after{background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 5%)}
+.pno{position:absolute;bottom:14px;font:600 10.5px 'Poppins',sans-serif;color:#a2977f;letter-spacing:.14em;z-index:40}
+.pg-right .pno{right:24px}.pg-left .pno{left:24px}
+.curl{position:absolute;bottom:0;width:0;height:0;z-index:60;transition:width .25s,height .25s;pointer-events:none}
+.pg-right .curl{right:0;background:linear-gradient(to top left,#30404a 0 50%,#efe6d3 50%,#fffaf0 80%,#e2d6bd);border-top-left-radius:6px;box-shadow:-3px -3px 8px rgba(0,0,0,.18)}
+.pg-left .curl{left:0;background:linear-gradient(to top right,#30404a 0 50%,#efe6d3 50%,#fffaf0 80%,#e2d6bd);border-top-right-radius:6px;box-shadow:3px -3px 8px rgba(0,0,0,.18)}
+.face:hover .curl{width:44px;height:44px}
+.blank{background:#f4eee1}
 
-  /* CHAPTERS */
-  .chapter{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;background-size:cover;background-position:center;background-attachment:fixed;padding:0}
-  .chapter::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,25,38,.85) 0%,rgba(8,25,38,.05) 60%)}
-  .chapter .inner{position:relative;padding:60px 6vw;max-width:900px}
-  .chapter h2{font-size:clamp(2.4rem,6vw,4.4rem)}
-  .chapter .num{font-family:'Caveat',cursive;font-size:2rem;color:var(--sun)}
-  @media (max-width:800px){.chapter{background-attachment:scroll}}
+/* ---------- COMPONENTS ---------- */
+.ph{position:absolute;background:#d7d0c0 center/cover no-repeat}
+.kicker{font:600 10.5px 'Poppins',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+h2{font-family:'Playfair Display',serif;font-weight:800;font-size:31px;line-height:1.08;margin:4px 0 2px;color:#1f2a30}
+h3{font-family:'Playfair Display',serif;font-weight:700;font-size:19px;line-height:1.15;color:#1f2a30}
+.script{font-family:'Caveat',cursive;font-size:23px;color:var(--lake);line-height:1.1}
+p{font-size:13.2px;line-height:1.55;margin-top:8px}
+.content{position:absolute;left:34px;right:34px}
+.pol{position:absolute;background:#fff;padding:8px 8px 32px;box-shadow:0 10px 22px rgba(0,0,0,.28);z-index:5}
+.pol .ph{position:relative;width:100%;height:100%}
+.pol .cap{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-family:'Caveat',cursive;font-size:19px;color:#4a4540}
+.tape{position:absolute;top:-11px;left:50%;width:76px;height:22px;margin-left:-38px;background:rgba(255,238,190,.78);transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:6}
+.info{display:flex;gap:8px;margin-top:12px}
+.info div{flex:1;background:#fff;border:1px solid #ece2cd;border-radius:10px;padding:6px 9px;font:500 11.5px 'Poppins',sans-serif;color:#3b3a36}
+.info b{display:block;font-size:9px;color:var(--terra);text-transform:uppercase;letter-spacing:.14em}
+.tip{margin-top:11px;background:#fff3dc;border-left:3px solid var(--sun);padding:8px 12px;font-size:12.3px;line-height:1.45;border-radius:6px}
+.tip b{color:var(--terra)}
+.stamp{position:absolute;z-index:7;width:86px;height:86px;border-radius:50%;background:var(--terra);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       border:3px double rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(0,0,0,.3);transform:rotate(9deg);font-family:'Poppins',sans-serif;text-align:center;line-height:1.05}
+.stamp small{font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.stamp b{font-family:'Playfair Display',serif;font-size:26px}
+.stamp i{font-style:normal;font-size:9.5px;font-weight:600}
+.stamp.blue{background:var(--lake)} .stamp.green{background:var(--leaf)} .stamp.gold{background:#b8913f}
+.opt{display:inline-block;font:700 9px 'Poppins',sans-serif;letter-spacing:.16em;text-transform:uppercase;background:var(--lake);color:#fff;padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.meter{font:600 11px 'Poppins',sans-serif;color:var(--terra);margin-top:9px}
+.hl{background:linear-gradient(transparent 60%,rgba(232,163,61,.35) 60%)}
+a{color:var(--lake);font-weight:600}
 
-  /* DAYS */
-  .days{max-width:1150px;margin:0 auto;display:flex;flex-direction:column;gap:46px}
-  .day{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);
-       opacity:0;transform:translateY(40px);transition:opacity .8s, transform .8s}
-  .day.show{opacity:1;transform:none}
-  .day:nth-child(even) .photo{order:2}
-  .day .photo{position:relative;min-height:340px;background-size:cover;background-position:center}
-  .day .photo .badge{position:absolute;top:20px;left:20px;background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 14px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-  .badge .mo{font-size:.7rem;text-transform:uppercase;letter-spacing:.18em;color:var(--terra);font-weight:700}
-  .badge .d{font-family:'Playfair Display',serif;font-size:2rem;line-height:1}
-  .badge .wd{font-size:.72rem}
-  .day .body{padding:34px 36px}
-  .day h3{font-size:1.8rem;margin-bottom:6px}
-  .day .vibe{font-family:'Caveat',cursive;font-size:1.45rem;color:var(--terra);margin-bottom:14px}
-  .tl{list-style:none;border-left:3px solid var(--alp);padding-left:18px;margin:14px 0}
-  .tl li{position:relative;margin-bottom:14px}
-  .tl li::before{content:attr(data-i);position:absolute;left:-33px;top:-2px;width:28px;height:28px;border-radius:50%;background:#fff;
-                 display:flex;align-items:center;justify-content:center;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-  .tl .t{font-size:.78rem;font-weight:700;color:var(--lake);letter-spacing:.06em;text-transform:uppercase}
-  .tip{background:#fff6e8;border-left:4px solid var(--sun);border-radius:10px;padding:12px 16px;font-size:.92rem;margin-top:12px}
-  .tip b{color:var(--terra)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .chip{font-size:.78rem;background:var(--alp);color:var(--lake-dark);padding:5px 12px;border-radius:999px;font-weight:600}
-  @media (max-width:860px){.day{grid-template-columns:1fr}.day:nth-child(even) .photo{order:0}.day .body{padding:26px}}
+/* mosaic top (3 photos) */
+.mosaic{position:absolute;left:0;right:0;top:0;height:300px;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:5px}
+.mosaic .ph{position:relative}
+.mosaic .ph:first-child{grid-row:1/3}
+/* hero top */
+.hero{left:0;right:0;top:0;height:290px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(251,246,236,1) 0,rgba(251,246,236,0) 22%)}
 
-  /* HOTELS */
-  .hotels{background:var(--lake-dark);color:#fff}
-  .hotels .lead{color:#c8dbe4}
-  .hotel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;max-width:1200px;margin:0 auto}
-  .hotel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;overflow:hidden;transition:.35s}
-  .hotel:hover{transform:translateY(-8px) rotate(-.6deg);background:rgba(255,255,255,.1)}
-  .hotel .img{height:210px;background-size:cover;background-position:center}
-  .hotel .txt{padding:22px}
-  .hotel h3{font-size:1.35rem}
-  .hotel .where{color:var(--sun);font-size:.85rem;font-weight:600;margin:4px 0 10px}
-  .hotel p{font-size:.9rem;color:#d6e4ea}
-  .hotel .nights{display:inline-block;margin-top:12px;background:var(--sun);color:var(--ink);font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:999px}
-  .hotel a{color:#9fe0ff}
+/* chapter opener */
+.opener .ph{inset:0}
+.opener .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,22,32,.88) 0%,rgba(6,22,32,.25) 48%,rgba(6,22,32,.05) 70%,rgba(6,22,32,.35) 100%)}
+.opener .txt{position:absolute;left:40px;right:40px;bottom:58px;color:#fff}
+.opener .chap{font-family:'Caveat',cursive;font-size:30px;color:#ffd58a}
+.opener h1{font-family:'Playfair Display',serif;font-weight:800;font-size:60px;line-height:.98;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.opener .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;margin-top:6px;color:#f4ead8}
+.opener .when{display:inline-block;margin-top:16px;font:600 11px 'Poppins',sans-serif;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid rgba(255,255,255,.8);padding:7px 14px;border-radius:999px}
+.opener .flag{position:absolute;top:30px;left:40px;font-size:30px}
 
-  /* ADVENTURES */
-  .adv-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:34px}
-  .adv-tabs button{font-family:inherit;border:2px solid var(--lake);background:#fff;color:var(--lake);padding:9px 20px;border-radius:999px;font-weight:600;cursor:pointer;transition:.2s}
-  .adv-tabs button.on,.adv-tabs button:hover{background:var(--lake);color:#fff}
-  .adv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;max-width:1200px;margin:0 auto}
-  .adv{position:relative;border-radius:22px;overflow:hidden;min-height:330px;color:#fff;display:flex;align-items:flex-end;box-shadow:var(--shadow);
-       background-size:cover;background-position:center;transition:transform .35s}
-  .adv:hover{transform:scale(1.03)}
-  .adv::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0) 65%)}
-  .adv .c{position:relative;padding:20px}
-  .adv h3{font-size:1.3rem}
-  .adv p{font-size:.86rem;color:#eee}
-  .adv .meter{margin-top:8px;font-size:.78rem;color:var(--sun);font-weight:600}
-  .adv .heart{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;
-              background:rgba(255,255,255,.9);font-size:1.3rem;transition:.2s}
-  .adv .heart:hover{transform:scale(1.15)}
-  .adv .heart.on{background:var(--swiss);color:#fff;animation:pop .35s}
-  @keyframes pop{50%{transform:scale(1.35)}}
-  .adv.hide{display:none}
-  .wish{text-align:center;margin-top:30px;font-family:'Caveat',cursive;font-size:1.6rem;color:var(--terra)}
+/* hotel */
+.hotel .ph.big{left:0;right:0;top:0;height:270px}
+.hotel .row{position:absolute;left:24px;right:24px;top:282px;height:108px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.hotel .row .ph{position:relative;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.hotel .badge{position:absolute;top:18px;left:18px;z-index:5;background:rgba(251,246,236,.95);padding:7px 13px;border-radius:999px;font:700 10px 'Poppins',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--lake-d);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.hotel .nights{display:inline-block;background:var(--lake);color:#fff;font:600 11px 'Poppins',sans-serif;padding:5px 12px;border-radius:999px;margin-top:8px}
+.perks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.perks span{font:500 11px 'Poppins',sans-serif;background:#eef4f6;color:var(--lake-d);padding:4px 10px;border-radius:999px}
 
-  /* PACKING & FUN */
-  .fun{background:linear-gradient(135deg,#fff3e3,var(--alp))}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1100px;margin:0 auto}
-  @media (max-width:800px){.two{grid-template-columns:1fr}}
-  .card{background:#fff;border-radius:24px;padding:30px;box-shadow:var(--shadow)}
-  .card h3{font-size:1.6rem;margin-bottom:14px}
-  .pack label{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed #e4e9ec;cursor:pointer}
-  .pack input{accent-color:var(--leaf);width:18px;height:18px}
-  .pack input:checked + span{text-decoration:line-through;color:#9aa6ad}
-  .phrase{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #e4e9ec}
-  .phrase b{color:var(--lake)}
-  .facts li{margin:0 0 10px 20px}
+/* about page */
+.facts{position:absolute;left:34px;right:34px;background:#fff;border:1px dashed #d8c9a8;border-radius:12px;padding:12px 16px}
+.facts h3{font-size:16px;margin-bottom:4px}
+.facts li{font-size:12.3px;line-height:1.45;margin:3px 0 3px 16px}
 
-  footer{background:var(--ink);color:#c5d1d8;text-align:center;padding:50px 20px}
-  footer .big{font-family:'Playfair Display',serif;font-size:2rem;color:#fff;margin-bottom:6px}
-  footer small{display:block;margin-top:18px;font-size:.72rem;opacity:.6}
+/* boarding pass */
+.sky{background:linear-gradient(180deg,#cfe6f1 0%,#eef6f8 55%,var(--paper) 100%)}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.85;filter:blur(1px)}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:50%;height:160%;left:15%;top:-70%}
+.cloud::after{width:38%;height:130%;left:48%;top:-50%}
+.pass{position:absolute;left:30px;right:30px;height:128px;background:#fff;border-radius:14px;box-shadow:0 8px 20px rgba(15,62,82,.18);display:flex;overflow:hidden}
+.pass .main{flex:1;padding:12px 16px;position:relative}
+.pass .stub{width:104px;border-left:2px dashed #d9d2c2;padding:12px 10px;background:#f8f4ea;text-align:center;font-family:'Poppins',sans-serif}
+.pass .air{font:700 10px 'Poppins',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--leaf);display:inline-block;padding:3px 8px;border-radius:4px}
+.pass .air.lh{background:#0a1d3d}
+.pass .route{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:'Playfair Display',serif}
+.pass .route b{font-size:34px;line-height:1}
+.pass .route .pl{flex:1;border-top:2px dotted #b9b09b;position:relative;text-align:center}
+.pass .route .pl span{position:relative;top:-13px;background:#fff;padding:0 6px;font-size:18px}
+.pass .city{display:flex;justify-content:space-between;font:500 10.5px 'Poppins',sans-serif;color:#7b7464}
+.pass .det{display:flex;gap:16px;margin-top:6px;font:500 10.5px 'Poppins',sans-serif}
+.pass .det i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.14em;color:#a49a85;text-transform:uppercase}
+.pass .stub .seat{font-size:9px;letter-spacing:.16em;color:#a49a85}
+.pass .stub b{display:block;font-size:20px;font-family:'Playfair Display',serif;margin:2px 0 6px}
+.barcode{height:26px;margin-top:6px;background:repeating-linear-gradient(90deg,#333 0 2px,transparent 2px 4px,#333 4px 5px,transparent 5px 8px,#333 8px 11px,transparent 11px 12px)}
+
+/* cover */
+.cover{background:
+   repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),
+   repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),
+   radial-gradient(circle at 35% 25%,#2f6457,#1a4239 55%,#0f2a24)!important;color:var(--gold)}
+.cover::after{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(255,255,255,.1) 2.5%,rgba(0,0,0,.25) 4.5%,transparent 8%)!important}
+.cover.backc::after{background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(255,255,255,.1) 2.5%,rgba(0,0,0,.25) 4.5%,transparent 8%)!important}
+.frame{position:absolute;inset:24px 24px 24px 34px;border:2px solid var(--gold);border-radius:4px}
+.frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,182,107,.55);border-radius:2px}
+.backc .frame{inset:24px 34px 24px 24px}
+.corner{position:absolute;width:26px;height:26px;color:var(--gold);font-size:22px;line-height:26px;text-align:center}
+.goldtxt{background:linear-gradient(180deg,#fbeab5 0%,#d6ad56 45%,#b58a35 60%,#f3d98f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .medal{position:absolute;left:50%;top:196px;width:236px;height:236px;margin-left:-113px;border-radius:50%;padding:7px;background:linear-gradient(135deg,#f6e1a1,#b8903f,#f1d58a,#a07a2e);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.cover .medal .ph{position:relative;width:100%;height:100%;border-radius:50%}
+
+/* endpaper */
+.endpaper{background:
+  radial-gradient(circle at 0 0,transparent 18px,rgba(217,182,107,.5) 19px,transparent 21px) 0 0/40px 40px,
+  radial-gradient(circle at 40px 40px,transparent 18px,rgba(217,182,107,.5) 19px,transparent 21px) 0 0/40px 40px,
+  #1f4a5a!important}
+.bookplate{position:absolute;left:70px;right:70px;top:150px;bottom:150px;background:var(--paper);border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.4);text-align:center;padding:30px 26px}
+.bookplate::before{content:"";position:absolute;inset:10px;border:1.5px solid var(--gold);border-radius:4px;pointer-events:none}
+
+/* misc */
+.toc li{list-style:none;display:flex;align-items:baseline;gap:8px;padding:7px 4px;border-bottom:1px dashed #e0d5bd;cursor:pointer;transition:background .2s;border-radius:6px}
+.toc li:hover{background:#fff}
+.toc .em{width:26px;text-align:center}
+.toc .t{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+.toc .s{font-family:'Lora',serif;font-style:italic;font-size:12px;color:#7d7564}
+.toc .dots{flex:1;border-bottom:2px dotted #cbbf9f;transform:translateY(-4px)}
+.toc .n{font:600 12px 'Poppins',sans-serif;color:var(--terra)}
+.glance li{list-style:none;display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #efe6d3;font-size:13px}
+.glance .d{width:70px;font:600 10.5px 'Poppins',sans-serif;color:var(--lake);letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.glance .e{font-size:19px;width:26px;text-align:center}
+.cd{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.cd div{background:var(--lake-d);color:#fff;border-radius:10px;padding:8px 6px;width:70px;text-align:center}
+.cd b{display:block;font-family:'Playfair Display',serif;font-size:26px;line-height:1}
+.cd span{font:600 8.5px 'Poppins',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;height:104px;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 5px 12px rgba(0,0,0,.2);transition:transform .2s}
+.tile:hover{transform:scale(1.04)}
+.tile .ph{inset:0}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 65%)}
+.tile span{position:absolute;left:10px;bottom:8px;right:10px;z-index:2;color:#fff;font:600 12.5px 'Poppins',sans-serif;line-height:1.2}
+.tile span i{display:block;font-style:normal;font-weight:400;font-size:10px;opacity:.85}
+.pack label{display:flex;gap:10px;align-items:center;padding:6.5px 0;border-bottom:1px dashed #e0d5bd;cursor:pointer;font-size:13.2px}
+.pack input{accent-color:var(--leaf);width:17px;height:17px;flex:none;cursor:pointer}
+.pack input:checked+span{text-decoration:line-through;color:#a59c88}
+.phrase{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #e0d5bd;font-size:12.8px}
+.phrase b{color:var(--lake);font-family:'Playfair Display',serif;font-size:14px;text-align:right}
+.lines{background:repeating-linear-gradient(180deg,transparent 0 29px,#d9cdb3 29px 30px);min-height:150px;font-family:'Caveat',cursive;font-size:22px;line-height:30px;color:#2c4a63;outline:none;padding:0 4px;cursor:text}
+.lines:empty::before{content:attr(data-ph);color:#b3a88f}
+.retire{font-family:'Playfair Display',serif;font-weight:800;font-size:44px;line-height:1;text-align:center;color:var(--terra)}
+
+/* ---------- CONTROLS ---------- */
+#bar{position:fixed;left:0;right:0;bottom:0;height:84px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:100;padding:0 12px}
+#bar button{font-family:'Poppins',sans-serif;border:none;cursor:pointer;color:#fff;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);transition:.2s}
+#bar button:hover:not(:disabled){background:rgba(255,255,255,.28);transform:translateY(-2px)}
+#bar button:disabled{opacity:.3;cursor:default}
+#prev,#next{width:56px;height:56px;border-radius:50%;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center}
+#next{background:var(--terra)!important;border-color:var(--terra)!important;box-shadow:0 6px 18px rgba(200,85,61,.45)}
+.pill{height:40px;border-radius:999px;padding:0 16px;font-size:13px;font-weight:600}
+#ind{color:#fff;font:500 13px 'Poppins',sans-serif;min-width:150px;text-align:center;opacity:.9}
+#prog{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--sun),var(--terra));transition:width .6s;z-index:101}
+#hint{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);color:#ffe2ad;font-family:'Caveat',cursive;font-size:26px;z-index:100;pointer-events:none;animation:bob 1.8s ease-in-out infinite;text-shadow:0 2px 10px rgba(0,0,0,.5);white-space:nowrap;transition:opacity .5s}
+@keyframes bob{50%{transform:translate(-50%,-6px)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
+@media (max-width:560px){#ind{min-width:0;font-size:11.5px}.pill{padding:0 11px;font-size:12px}#bar{gap:7px}#prev,#next{width:50px;height:50px}#hint{font-size:22px}}
 </style>
 </head>
 <body>
+<div id="bgphoto"></div><div id="bgveil"></div>
+<div id="stage"><div id="scaler"><div id="book"></div></div></div>
+<div id="hint">Tap the cover to open ✨</div>
+<div id="bar">
+  <button id="prev" aria-label="Previous page">‹</button>
+  <button id="tocbtn" class="pill" aria-label="Contents">☰ Contents</button>
+  <div id="ind">Cover</div>
+  <button id="snd" class="pill" aria-label="Toggle page sound">🔊</button>
+  <button id="next" aria-label="Next page">›</button>
+</div>
+<div id="prog"></div>
+<canvas id="confetti"></canvas>
 
-<nav>
-  <a href="#route">The Route</a>
-  <a href="#italy">Lake Como</a>
-  <a href="#lucerne">Lucerne</a>
-  <a href="#alps">The Alps</a>
-  <a href="#zurich">Zürich</a>
-  <a href="#hotels">Hotels</a>
-  <a href="#adventures">Adventures</a>
-  <a href="#fun">Packing & Fun</a>
-</nav>
+<!-- ================= PAGES (flat list; the script binds them into sheets) ================= -->
+<div id="src" hidden>
 
-<!-- HERO -->
-<header class="hero">
-  <div class="bg">
-    <div style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg?width=1600')"></div>
-    <div style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/1_lauterbrunnen_valley_wengen_2022.jpg?width=1600')"></div>
+<!-- 0 · COVER -->
+<div class="page cover nonum" data-bgstage="wm:Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg|1200">
+  <div class="frame"></div>
+  <div style="position:absolute;top:62px;left:44px;right:34px;text-align:center">
+    <div style="font:600 11px 'Poppins';letter-spacing:.42em;color:#d9b66b">✦ A STORYBOOK ITINERARY ✦</div>
+    <div class="goldtxt" style="font-family:'Playfair Display';font-weight:800;font-size:46px;line-height:1.02;margin-top:16px">Mom's Retirement<br><i style="font-weight:700">Adventure</i></div>
   </div>
-  <div class="hero-content">
-    <div class="flags">🇮🇹 🍝 🏔️ 🇨🇭</div>
-    <p class="tag">Pasta by the lake, cheese in the clouds...</p>
-    <h1>Ciao <em>&</em> Grüezi!</h1>
-    <p style="font-size:1.2rem;font-weight:300">An Italy &amp; Switzerland Adventure</p>
-    <div class="dates">JUNE 15 – 24, 2027</div>
-    <div class="countdown" id="countdown">
-      <div><b id="cd-d">0</b><span>Days</span></div>
-      <div><b id="cd-h">0</b><span>Hours</span></div>
-      <div><b id="cd-m">0</b><span>Minutes</span></div>
-      <div><b id="cd-s">0</b><span>Seconds</span></div>
-    </div>
-    <p id="cd-msg" style="margin-top:14px;font-family:'Caveat',cursive;font-size:1.5rem">...until wheels up!</p>
+  <div class="medal"><div class="ph" data-bg="wm:Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg|700"></div></div>
+  <div style="position:absolute;top:462px;left:44px;right:34px;text-align:center">
+    <div style="font-size:30px;letter-spacing:.35em">🇮🇹 ✦ 🇨🇭</div>
+    <div class="goldtxt" style="font-family:'Playfair Display';font-style:italic;font-size:27px;margin-top:10px">Italy &amp; Switzerland</div>
+    <div style="font:600 12px 'Poppins';letter-spacing:.34em;margin-top:8px;color:#e8cf91">JUNE 15 – 24 · 2027</div>
+    <div style="font-family:'Caveat';font-size:24px;color:#f1dca6;margin-top:30px">Lakes, Alps, pasta &amp; absolutely no alarm clocks</div>
   </div>
-  <a href="#route" class="scroll" aria-label="Scroll down">⌄</a>
-</header>
-
-<!-- ROUTE -->
-<section id="route" class="route center">
-  <p class="eyebrow">the master plan</p>
-  <h2 class="section-title">Lakes, Trains &amp; Mountain Views</h2>
-  <p class="lead">Ten days. Two countries. One very scenic train ride, a private boat on Lake Como, a cliffside spa, and a few days of "what should we jump off today?" in the Swiss Alps.</p>
-
-  <div class="route-line">
-    <span class="plane">✈️</span>
-    <div class="stop"><div class="dot" style="background:linear-gradient(135deg,#1f6f8b,#7fc4d8)"></div><b>Hartford</b><small>Jun 15</small></div>
-    <div class="stop"><div class="dot" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Menaggio_Lago_di_Como.jpg?width=300')"></div><b>Menaggio</b><small>Jun 16–19 · Lake Como</small></div>
-    <div class="stop"><div class="dot" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Kapellbruecke.JPG?width=300')"></div><b>Lucerne</b><small>Jun 19–20</small></div>
-    <div class="stop"><div class="dot" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/1_wengen_2012.jpg?width=300')"></div><b>Wengen</b><small>Jun 20–23 · Jungfrau Region</small></div>
-    <div class="stop"><div class="dot" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Altstadt_Z%C3%BCrich_2015.jpg?width=300')"></div><b>Zürich</b><small>Jun 23–24</small></div>
-    <div class="stop"><div class="dot" style="background:linear-gradient(135deg,#d9643a,#ffb347)"></div><b>Boston</b><small>Jun 24</small></div>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><b>10</b>days of fun</div>
-    <div class="stat"><b>4</b>dreamy hotels</div>
-    <div class="stat"><b>4</b>flights</div>
-    <div class="stat"><b>~5½ hrs</b>on the Panorama Express</div>
-    <div class="stat"><b>∞</b>gelato &amp; chocolate</div>
-  </div>
-</section>
-
-<!-- CHAPTER 1: ITALY -->
-<div id="italy" class="chapter" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg?width=1920')">
-  <div class="inner"><p class="num">Chapter One</p><h2>La Dolce Vita on Lake Como</h2><p>Pastel villages, villa gardens, and a lot of "should we get another spritz?"</p></div>
+  <div class="corner" style="top:34px;left:44px">❦</div><div class="corner" style="top:34px;right:34px">❦</div>
+  <div class="corner" style="bottom:34px;left:44px">❦</div><div class="corner" style="bottom:34px;right:34px">❦</div>
 </div>
 
-<section>
-  <div class="days">
-
-    <article class="day">
-      <div class="photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Menaggio_Lago_di_Como.jpg?width=1200')">
-        <div class="badge"><div class="mo">Jun</div><div class="d">15–16</div><div class="wd">Tue–Wed</div></div>
-      </div>
-      <div class="body">
-        <h3>Wheels Up → Lake Como!</h3>
-        <p class="vibe">Sleep on the plane, wake up in Italy.</p>
-        <ul class="tl">
-          <li data-i="✈️"><div class="t">Tue · 6:00 PM</div>Aer Lingus <b>EI 130</b> · Hartford (BDL) → Dublin (DUB) · about 6¼ hrs</li>
-          <li data-i="☕"><div class="t">Wed · 5:15 AM</div>Touch down in Dublin. Quick layover, so grab an Irish coffee if you can</li>
-          <li data-i="✈️"><div class="t">Wed · 7:00 AM</div>Aer Lingus <b>EI 432</b> · Dublin → Milan Linate (LIN) · lands 10:40 AM</li>
-          <li data-i="🚘"><div class="t">11:30 AM</div>Private transfer in a Mercedes E-Class with <a href="https://www.bellagiotaxi.com/" target="_blank">Bellagio Taxi</a>, about 1½ hrs of winding lake views</li>
-          <li data-i="🏨"><div class="t">1:00 PM</div>Check in at <b>Hotel Du Lac Menaggio</b>, right on the water</li>
-          <li data-i="🍦"><div class="t">1:30 PM</div><b>Free time!</b> Stroll the lakefront, get a gelato, and nap without guilt</li>
-        </ul>
-        <div class="tip"><b>Jet-lag hack:</b> Get some sun on the promenade, have an early dinner at the piazza, and catch the sunset from the rooftop sky pool.</div>
-      </div>
-    </article>
-
-    <article class="day">
-      <div class="photo" style="background-image:url('https://www.lakecomobyboat.it/wp-content/uploads/2020/07/22.jpg')">
-        <div class="badge"><div class="mo">Jun</div><div class="d">17</div><div class="wd">Thursday</div></div>
-      </div>
-      <div class="body">
-        <h3>Private Boat Day</h3>
-        <p class="vibe">Feeling very George Clooney today.</p>
-        <ul class="tl">
-          <li data-i="🛥️"><div class="t">11:00 AM · ~5½ hrs</div><b>Lake Como Private Boat Tour &amp; Lunch</b> with <a href="https://www.lakecomobyboat.it/en/" target="_blank">Lake Como by Boat</a></li>
-          <li data-i="🏛️"><div class="t">Part 1 · 2 hrs</div>Cruise past the lake's most famous villas, including <b>Villa del Balbianello</b> (filming spot for <i>Star Wars</i> &amp; <i>Casino Royale</i>)</li>
-          <li data-i="🍝"><div class="t">Part 2 · 90 min</div>Long lakeside lunch. Risotto al pesce persico is the local must-try</li>
-          <li data-i="🌸"><div class="t">Part 3 · 2 hrs</div>Explore the lush villa gardens. <b>Villa Carlotta</b> is gorgeous in June</li>
-        </ul>
-        <div class="chips"><span class="chip">🕶️ Sunglasses</span><span class="chip">🧴 Sunscreen</span><span class="chip">📸 Fully charged phone</span></div>
-      </div>
-    </article>
-
-    <article class="day">
-      <div class="photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Varenna_20260811.jpg?width=1200')">
-        <div class="badge"><div class="mo">Jun</div><div class="d">18</div><div class="wd">Friday</div></div>
-      </div>
-      <div class="body">
-        <h3>Pasta School &amp; Ferry-Hopping</h3>
-        <p class="vibe">Knead dough. Eat dough. Catch a boat.</p>
-        <ul class="tl">
-          <li data-i="👩‍🍳"><div class="t">9:00 AM</div><b>Italian cooking class</b>: fresh pasta, tiramisù, and probably some wine</li>
-          <li data-i="⛴️"><div class="t">Afternoon</div>Hop on the public ferry and do a <b>town-square tour</b>. The classic triangle is Menaggio → Bellagio → Varenna</li>
-          <li data-i="🌊"><div class="t">Bellagio</div>"The Pearl of the Lake." Wander the steep cobbled lanes and boutiques</li>
-          <li data-i="🎨"><div class="t">Varenna</div>Walk the lovers' lakeside path (Passeggiata degli Innamorati) and have an aperitivo at sunset</li>
-        </ul>
-        <div class="tip"><b>Bonus excursion:</b> Peek into <b>Villa Monastero</b> in Varenna, or ride the funicular up to <b>Brunate</b> for huge views over the lake.</div>
-      </div>
-    </article>
-
+<!-- 1 · ENDPAPER / BOOKPLATE -->
+<div class="page endpaper nonum">
+  <div class="bookplate">
+    <div style="font:600 11px 'Poppins';letter-spacing:.4em;color:var(--terra)">EX LIBRIS</div>
+    <div style="font-size:34px;margin:14px 0 4px">🧳</div>
+    <div style="font-family:'Lora';font-style:italic;font-size:15px;color:#6f675a">This adventure belongs to</div>
+    <div style="font-family:'Caveat';font-size:84px;line-height:1;color:var(--lake-d);margin:6px 0">Mom</div>
+    <div style="width:60%;margin:0 auto;border-top:1.5px solid var(--gold)"></div>
+    <div style="font-family:'Playfair Display';font-size:18px;margin-top:14px">Officially Retired</div>
+    <div style="font:500 11px 'Poppins';letter-spacing:.2em;color:#8a8170;margin-top:4px">AND READY TO ROAM</div>
+    <div style="font-family:'Caveat';font-size:22px;color:var(--terra);margin-top:26px">Office hours: never.<br>Vacation hours: always.</div>
   </div>
-</section>
-
-<!-- CHAPTER 2: LUCERNE -->
-<div id="lucerne" class="chapter" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Vierwaldstaettersee.jpg?width=1920')">
-  <div class="inner"><p class="num">Chapter Two</p><h2>All Aboard for Lucerne</h2><p>Palm trees to snow peaks on one ticket, then a spa that hangs over the lake.</p></div>
 </div>
 
-<section>
-  <div class="days">
-
-    <article class="day">
-      <div class="photo" style="background-image:url('https://images.contenthub.dev/s54wddymsrke/2d814815bcaf45d1be0264795a1e26d2/Gotthard%20Panorama%20Express_Fl%C3%BCelen%20From%20boat%20to%20train%C2%A9SBB%20CFF%20FFS.jpg?w=1400')">
-        <div class="badge"><div class="mo">Jun</div><div class="d">19</div><div class="wd">Saturday</div></div>
-      </div>
-      <div class="body">
-        <h3>The Gotthard Panorama Express</h3>
-        <p class="vibe">Part train, part boat, all views.</p>
-        <ul class="tl">
-          <li data-i="🚂"><div class="t">9:20 AM · ~5½ hrs</div>Ride the <a href="https://www.gotthard-panorama-express.ch/en/" target="_blank">Gotthard Panorama Express</a>: big panoramic windows through the Alps, then a historic paddle steamer across Lake Lucerne</li>
-          <li data-i="🌀"><div class="t">Watch for</div>The famous spiral tunnels and the little church at <b>Wassen</b>, which you'll see three times from three different heights</li>
-          <li data-i="🏨"><div class="t">~3:00 PM</div>Check in at <b>Waldstätterhof Swiss Quality Hotel</b>, steps from the lake</li>
-          <li data-i="🌉"><div class="t">Evening</div>Walk across the <b>Chapel Bridge</b> (Kapellbrücke), visit the <b>Lion Monument</b>, and eat fondue in the Old Town</li>
-        </ul>
-        <div class="tip"><b>Heads up:</b> Panorama Express seats open for booking in January. Set a reminder! ⏰</div>
-      </div>
-    </article>
-
-    <article class="day">
-      <div class="photo" style="background-image:url('https://villa-honegg.ch/static/images/Hotel-Villa-Honegg.62c28e2140ff.jpg')">
-        <div class="badge"><div class="mo">Jun</div><div class="d">20</div><div class="wd">Sunday</div></div>
-      </div>
-      <div class="body">
-        <h3>Spa Day at Villa Honegg → Wengen</h3>
-        <p class="vibe">That infinity pool from your Instagram feed? That one.</p>
-        <ul class="tl">
-          <li data-i="🧖"><div class="t">8:00 AM · ~6 hrs</div><b>Hotel Villa Honegg Spa</b>, perched high on the Bürgenstock above Lake Lucerne. About 4 hrs of spa time, 30 min in the lounge, then a 90 min lunch</li>
-          <li data-i="🏊"><div class="t">Don't miss</div>The heated outdoor infinity pool looking out over the lake and the mountains</li>
-          <li data-i="🚆"><div class="t">4:00 PM · ~2¾ hrs</div>Swiss local trains into the Bernese Oberland. The mountain rail pass covers your days in the Alps</li>
-          <li data-i="🏔️"><div class="t">7:00 PM</div>Arrive at <b>Grand Hotel Belvedere Wengen</b>, a car-free village with jaw-dropping views</li>
-        </ul>
-      </div>
-    </article>
-
+<!-- 2 · DEDICATION -->
+<div class="page">
+  <div class="pol" style="left:300px;top:40px;width:180px;height:210px;transform:rotate(5deg)"><div class="tape"></div><div class="ph" data-bg="wm:Menaggio_Lago_di_Como.jpg|600"></div><div class="cap">Lake Como awaits!</div></div>
+  <div class="content" style="top:56px;right:220px">
+    <div class="kicker">A little note</div>
+    <div style="font-family:'Caveat';font-size:46px;color:var(--lake-d);line-height:1;margin-top:8px">Dear Mom,</div>
   </div>
-</section>
-
-<!-- CHAPTER 3: ALPS -->
-<div id="alps" class="chapter" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Eiger%2C_M%C3%B6nch_and_Jungfrau.jpg?width=1920')">
-  <div class="inner"><p class="num">Chapter Three</p><h2>Choose-Your-Own Alpine Adventure</h2><p>The Eiger, the Mönch and the Jungfrau, plus 72 waterfalls and a lot of very photogenic cows.</p></div>
+  <div class="content" style="top:270px">
+    <p style="font-size:14px">After years of early mornings, packed calendars, and taking care of everyone else, it's finally <b>your</b> turn.</p>
+    <p style="font-size:14px">This book is your guide to ten days of lake breezes in Italy, train rides through the Swiss Alps, spa days, mountain tops, and a lot of pasta and chocolate along the way.</p>
+    <p style="font-size:14px">Turn the pages, dream a little, and start packing. <span class="hl">You've earned every single minute of this.</span></p>
+    <div style="font-family:'Caveat';font-size:28px;color:var(--terra);margin-top:14px">Happy Retirement! With so much love ❤️</div>
+    <div style="text-align:center;margin-top:16px;font:600 10px 'Poppins';letter-spacing:.24em;color:#8a8170">COUNTDOWN TO TAKEOFF</div>
+    <div class="cd" id="cdbox"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div><div><b id="cd-m">0</b><span>mins</span></div><div><b id="cd-s">0</b><span>secs</span></div></div>
+  </div>
 </div>
 
-<section>
-  <div class="days">
-
-    <article class="day">
-      <div class="photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Sphinx_et_Jungfrau_-_img_06980.jpg?width=1200')">
-        <div class="badge"><div class="mo">Jun</div><div class="d">21</div><div class="wd">Monday</div></div>
-      </div>
-      <div class="body">
-        <h3>Adventure Day #1</h3>
-        <p class="vibe">Top of Europe, or straight off a cliff (with a parachute)?</p>
-        <ul class="tl">
-          <li data-i="🚞"><div class="t">9:00 AM</div><b>Suggested:</b> Jungfraujoch, the "Top of Europe." Ride the cog railway from Wengen through the Eiger to 11,333 ft, then visit the Ice Palace and the Sphinx observatory</li>
-          <li data-i="❄️"><div class="t">Up top</div>Snowball fight in June? Yes please. Then Swiss chocolate at the Lindt Swiss Chocolate Heaven</li>
-          <li data-i="🥾"><div class="t">Afternoon</div>Stop at <b>Kleine Scheidegg</b> on the way down for a beer right under the Eiger North Face</li>
-        </ul>
-        <div class="tip"><b>Pro tip:</b> Go up early on a clear day and check the summit webcam before you leave. Bring layers, it's freezing up there even in summer!</div>
-      </div>
-    </article>
-
-    <article class="day">
-      <div class="photo" style="background-image:url('https://hotel-fiescherblick.ch/wp-content/uploads/2026-06-01-fiescherblick-essen-romystreit-1624x1084.jpg')">
-        <div class="badge"><div class="mo">Jun</div><div class="d">22</div><div class="wd">Tuesday</div></div>
-      </div>
-      <div class="body">
-        <h3>Adventure Day #2 + Celebration Dinner 🥂</h3>
-        <p class="vibe">Fly by day, dine like royalty by night.</p>
-        <ul class="tl">
-          <li data-i="🪂"><div class="t">9:00 AM</div><b>Suggested:</b> Tandem paragliding over Interlaken or Lauterbrunnen, or an e-bike tour along the valley floor past the waterfalls</li>
-          <li data-i="💦"><div class="t">Midday</div>See <b>Staubbach Falls</b> and the glacier-fed <b>Trümmelbach Falls</b>, ten waterfalls inside a mountain</li>
-          <li data-i="⭐"><div class="t">6:30 PM</div><b>Celebration dinner at <a href="https://hotel-fiescherblick.ch/en/gastronomy/" target="_blank">Restaurant Fiescherblick</a></b> in Grindelwald, a Michelin-starred spot facing the glacier</li>
-        </ul>
-        <div class="tip"><b>Dress code:</b> Smart-casual. Save the good outfit for tonight!</div>
-      </div>
-    </article>
-
-    <article class="day">
-      <div class="photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/1_M%C3%BCrren_2022.jpg?width=1200')">
-        <div class="badge"><div class="mo">Jun</div><div class="d">23</div><div class="wd">Wednesday</div></div>
-      </div>
-      <div class="body">
-        <h3>One Last Mountain Morning → Zürich</h3>
-        <p class="vibe">One more view... okay, one more... fine, ONE more.</p>
-        <ul class="tl">
-          <li data-i="🚡"><div class="t">9:00 AM</div><b>Suggested:</b> A quick village hop to car-free <b>Mürren</b>, or a short stretch of the Männlichen → Kleine Scheidegg panorama trail</li>
-          <li data-i="🚆"><div class="t">2:00 PM · ~3 hrs</div>Swiss train to Zürich</li>
-          <li data-i="🏨"><div class="t">5:00 PM</div>Check in at <b>Hotel St. Gotthard</b>, right on the famous Bahnhofstrasse</li>
-          <li data-i="🍫"><div class="t">Evening</div>Wander the Old Town, climb up to the Lindenhof at sunset, and stock up on Sprüngli Luxemburgerli for the flight home</li>
-        </ul>
-      </div>
-    </article>
-
+<!-- 3 · CONTENTS -->
+<div class="page" id="tocpage">
+  <div class="content" style="top:46px">
+    <div class="kicker">What's inside</div>
+    <h2>Table of Contents</h2>
+    <div class="script" style="margin-bottom:10px">Tap any chapter to jump there</div>
+    <ul class="toc">
+      <li data-goto="4"><span class="em">🗺️</span><span><span class="t">The Route</span><br><span class="s">map &amp; ten days at a glance</span></span><span class="dots"></span><span class="n">4</span></li>
+      <li data-goto="6"><span class="em">✈️</span><span><span class="t">Bon Voyage</span><br><span class="s">flights to Italy</span></span><span class="dots"></span><span class="n">6</span></li>
+      <li data-goto="7"><span class="em">🇮🇹</span><span><span class="t">Ch. 1 · Lake Como</span><br><span class="s">villas, boats &amp; pasta</span></span><span class="dots"></span><span class="n">7</span></li>
+      <li data-goto="15"><span class="em">🌉</span><span><span class="t">Ch. 2 · Lucerne</span><br><span class="s">panorama train &amp; a cliffside spa</span></span><span class="dots"></span><span class="n">15</span></li>
+      <li data-goto="21"><span class="em">🏔️</span><span><span class="t">Ch. 3 · The Jungfrau Region</span><br><span class="s">Wengen &amp; the Alps</span></span><span class="dots"></span><span class="n">21</span></li>
+      <li data-goto="24"><span class="em">🪂</span><span><span class="t">Choose Your Adventure</span><br><span class="s">eight mountain excursions</span></span><span class="dots"></span><span class="n">24</span></li>
+      <li data-goto="35"><span class="em">🏙️</span><span><span class="t">Ch. 4 · Zürich</span><br><span class="s">one last Swiss night</span></span><span class="dots"></span><span class="n">35</span></li>
+      <li data-goto="39"><span class="em">🏡</span><span><span class="t">Homeward Bound</span><br><span class="s">flights home</span></span><span class="dots"></span><span class="n">39</span></li>
+      <li data-goto="40"><span class="em">🧳</span><span><span class="t">Packing, Phrases &amp; Memories</span><br><span class="s">the handy stuff</span></span><span class="dots"></span><span class="n">40</span></li>
+    </ul>
   </div>
-</section>
-
-<!-- CHAPTER 4: ZURICH / HOME -->
-<div id="zurich" class="chapter" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Altstadt_Z%C3%BCrich_2015.jpg?width=1920')">
-  <div class="inner"><p class="num">Chapter Four</p><h2>Auf Wiedersehen, Europe!</h2><p>Suitcases a little heavier (chocolate), hearts a lot fuller.</p></div>
 </div>
 
-<section>
-  <div class="days">
-    <article class="day">
-      <div class="photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Bahnhofstrasse-2019.jpg?width=1200')">
-        <div class="badge"><div class="mo">Jun</div><div class="d">24</div><div class="wd">Thursday</div></div>
-      </div>
-      <div class="body">
-        <h3>Homeward Bound</h3>
-        <p class="vibe">Already planning the next one.</p>
-        <ul class="tl">
-          <li data-i="✈️"><div class="t">9:25 AM</div>Lufthansa <b>LH 1183</b> · Zürich (ZRH) → Frankfurt (FRA) · about 1¼ hrs</li>
-          <li data-i="🥨"><div class="t">10:30 AM</div>Layover in Frankfurt (~3 hrs). Pretzel and one last European beer</li>
-          <li data-i="✈️"><div class="t">1:30 PM</div>Lufthansa <b>LH 422</b> · Frankfurt → Boston (BOS) · about 8 hrs</li>
-          <li data-i="🏡"><div class="t">3:40 PM</div>Land in Boston. Welcome home! 🎉</li>
-        </ul>
-      </div>
-    </article>
+<!-- 4 · ROUTE MAP -->
+<div class="page">
+  <div class="content" style="top:40px">
+    <div class="kicker">The master plan</div>
+    <h2>Our Route</h2>
+    <div class="script">Two countries · four stops · one very scenic train</div>
   </div>
-</section>
+  <svg viewBox="0 0 520 560" style="position:absolute;left:0;top:150px;width:520px;height:560px" aria-hidden="true">
+    <defs><linearGradient id="lk" x1="0" x2="1"><stop offset="0" stop-color="#8fc7da"/><stop offset="1" stop-color="#5ea9c2"/></linearGradient></defs>
+    <path d="M20 330 C 120 300, 200 360, 280 330 S 430 300, 505 340" stroke="#c8553d" stroke-width="2" stroke-dasharray="3 6" fill="none" opacity=".6"/>
+    <text x="30" y="318" font-family="Poppins" font-size="10" font-weight="600" fill="#c8553d" letter-spacing="2">SWITZERLAND ▲</text>
+    <text x="30" y="352" font-family="Poppins" font-size="10" font-weight="600" fill="#4f7f63" letter-spacing="2">ITALY ▼</text>
+    <g fill="#b9ad92" opacity=".55">
+      <path d="M150 270 l16 -28 l16 28z"/><path d="M175 272 l20 -36 l20 36z"/><path d="M205 270 l14 -24 l14 24z"/>
+      <path d="M300 250 l18 -32 l18 32z"/><path d="M330 254 l14 -24 l14 24z"/><path d="M110 210 l12 -20 l12 20z"/>
+      <path d="M390 200 l16 -28 l16 28z"/><path d="M60 280 l14 -24 l14 24z"/>
+    </g>
+    <g fill="#fff" opacity=".9"><path d="M175 272 l20 -36 l6 11 l-6 -2 l-6 6 l-4 -4z"/><path d="M300 250 l18 -32 l6 11 l-6 -2 l-6 6 l-4 -4z"/></g>
+    <ellipse cx="330" cy="455" rx="18" ry="55" fill="url(#lk)" transform="rotate(12 330 455)"/>
+    <ellipse cx="250" cy="150" rx="46" ry="14" fill="url(#lk)" transform="rotate(-15 250 150)"/>
+    <ellipse cx="330" cy="60" rx="40" ry="9" fill="url(#lk)" transform="rotate(-30 330 60)"/>
+    <path d="M330 430 C 320 330, 260 240, 245 165" stroke="#1f6f8b" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+    <path d="M245 165 C 200 200, 180 230, 175 262" stroke="#1f6f8b" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+    <path d="M175 262 C 230 220, 300 130, 318 75" stroke="#1f6f8b" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+    <path d="M0 470 C 120 520, 230 500, 318 448" stroke="#c8553d" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+    <path d="M325 68 C 380 30, 450 20, 520 10" stroke="#c8553d" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+    <text x="8" y="515" font-family="Caveat" font-size="20" fill="#c8553d">✈ from Hartford</text>
+    <text x="420" y="46" font-family="Caveat" font-size="20" fill="#c8553d">to Boston ✈</text>
+    <text x="268" y="315" font-family="Caveat" font-size="19" fill="#1f6f8b" transform="rotate(-62 268 315)">Panorama Express 🚂</text>
+    <text x="118" y="222" font-family="Caveat" font-size="17" fill="#1f6f8b">mountain trains</text>
+    <text x="250" y="232" font-family="Caveat" font-size="17" fill="#1f6f8b">to Zürich</text>
+  </svg>
+  <div class="pol" style="left:282px;top:548px;width:116px;height:128px;transform:rotate(-4deg)"><div class="ph" data-bg="wm:Menaggio_Lago_di_Como.jpg|400"></div><div class="cap">Menaggio</div></div>
+  <div class="pol" style="left:248px;top:236px;width:104px;height:116px;transform:rotate(5deg)"><div class="ph" data-bg="wm:Kapellbruecke.JPG|400"></div><div class="cap">Lucerne</div></div>
+  <div class="pol" style="left:40px;top:372px;width:116px;height:128px;transform:rotate(-6deg)"><div class="ph" data-bg="wm:1_wengen_2012.jpg|400"></div><div class="cap">Wengen</div></div>
+  <div class="pol" style="left:356px;top:150px;width:110px;height:122px;transform:rotate(4deg)"><div class="ph" data-bg="wm:Altstadt_Zürich_2015.jpg|400"></div><div class="cap">Zürich</div></div>
+</div>
 
-<!-- HOTELS -->
-<section id="hotels" class="hotels center">
-  <p class="eyebrow" style="color:var(--sun)">where we're sleeping</p>
-  <h2 class="section-title">Home Sweet Hotels</h2>
-  <p class="lead">Lakefront, mountainside, and right in the city center.</p>
-  <div class="hotel-grid" style="text-align:left">
-    <div class="hotel">
-      <div class="img" style="background-image:url('https://www.hoteldulacmenaggio.it/wp-content/uploads/2021/11/home-box-sky-pool.jpg')"></div>
-      <div class="txt">
-        <h3>Hotel Du Lac Menaggio</h3>
-        <div class="where">📍 Menaggio, Lake Como, Italy</div>
-        <p>Right on the lakefront in the heart of Menaggio, with a rooftop sky pool and ferries just outside.</p>
-        <p style="margin-top:8px"><a href="https://www.hoteldulacmenaggio.it/en/" target="_blank">Visit website →</a></p>
-        <span class="nights">Jun 16 – 19 · 3 nights</span>
-      </div>
-    </div>
-    <div class="hotel">
-      <div class="img" style="background-image:url('https://cdn.prod.website-files.com/69c52487504fb513161d4a3c/69c550940033e4762a1a974c_hero-bg.jpg')"></div>
-      <div class="txt">
-        <h3>Waldstätterhof Swiss Quality Hotel</h3>
-        <div class="where">📍 Lucerne, Switzerland</div>
-        <p>A classic, elegant hotel a short walk from the train station, the lake, and the Chapel Bridge.</p>
-        <p style="margin-top:8px"><a href="https://www.hotel-waldstaetterhof.ch/en" target="_blank">Visit website →</a></p>
-        <span class="nights">Jun 19 – 20 · 1 night</span>
-      </div>
-    </div>
-    <div class="hotel">
-      <div class="img" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/1_wengen_2012.jpg?width=900')"></div>
-      <div class="txt">
-        <h3>Grand Hotel Belvedere Wengen</h3>
-        <div class="where">📍 Wengen, Bernese Oberland</div>
-        <p>A historic grand hotel in a car-free mountain village, looking straight out at the Jungfrau and down into the Lauterbrunnen Valley.</p>
-        <span class="nights">Jun 20 – 23 · 3 nights</span>
-      </div>
-    </div>
-    <div class="hotel">
-      <div class="img" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Bahnhofstrasse-2019.jpg?width=900')"></div>
-      <div class="txt">
-        <h3>Hotel St. Gotthard</h3>
-        <div class="where">📍 Bahnhofstrasse, Zürich</div>
-        <p>A grand old hotel on one of the world's most famous shopping streets. Easy walk to the Old Town and the train to the airport.</p>
-        <p style="margin-top:8px"><a href="https://www.hotelstgotthard.ch/" target="_blank">Visit website →</a></p>
-        <span class="nights">Jun 23 – 24 · 1 night</span>
-      </div>
-    </div>
+<!-- 5 · AT A GLANCE -->
+<div class="page">
+  <div class="content" style="top:40px">
+    <div class="kicker">The short version</div>
+    <h2>Ten Days at a Glance</h2>
+    <ul class="glance" style="margin-top:10px">
+      <li><span class="d">Tue<br>Jun 15</span><span class="e">✈️</span>Wheels up from Hartford</li>
+      <li><span class="d">Wed<br>Jun 16</span><span class="e">🍦</span>Arrive Lake Como · gelato &amp; naps</li>
+      <li><span class="d">Thu<br>Jun 17</span><span class="e">🛥️</span>Private boat tour of the villas</li>
+      <li><span class="d">Fri<br>Jun 18</span><span class="e">👩‍🍳</span>Cooking class &amp; ferry-hopping</li>
+      <li><span class="d">Sat<br>Jun 19</span><span class="e">🚂</span>Gotthard Panorama Express to Lucerne</li>
+      <li><span class="d">Sun<br>Jun 20</span><span class="e">🧖‍♀️</span>Villa Honegg spa → up to Wengen</li>
+      <li><span class="d">Mon<br>Jun 21</span><span class="e">🏔️</span>Alpine adventure day</li>
+      <li><span class="d">Tue<br>Jun 22</span><span class="e">⭐</span>Adventure day + celebration dinner</li>
+      <li><span class="d">Wed<br>Jun 23</span><span class="e">🚡</span>Mountain morning → Zürich</li>
+      <li><span class="d">Thu<br>Jun 24</span><span class="e">🏡</span>Fly home to Boston</li>
+    </ul>
   </div>
-</section>
+  <div class="pol" style="left:40px;top:575px;width:130px;height:110px;transform:rotate(-5deg)"><div class="ph" data-bg="wm:Varenna_20260811.jpg|400"></div><div class="cap">lakes</div></div>
+  <div class="pol" style="left:195px;top:580px;width:130px;height:110px;transform:rotate(3deg)"><div class="ph" data-bg="wm:Sphinx_et_Jungfrau_-_img_06980.jpg|400"></div><div class="cap">mountains</div></div>
+  <div class="pol" style="left:350px;top:572px;width:130px;height:110px;transform:rotate(-2deg)"><div class="ph" data-bg="wm:Hand-cutting-pasta.jpg|400"></div><div class="cap">pasta!</div></div>
+</div>
 
-<!-- ADVENTURES -->
-<section id="adventures" class="center">
-  <p class="eyebrow">the fun menu</p>
-  <h2 class="section-title">Pick Your Adventures</h2>
-  <p class="lead">Three open mornings in the Alps, plus a few extras along the way. Tap the ❤️ on the ones you want to do. Your picks are saved in this browser.</p>
-
-  <div class="adv-tabs">
-    <button class="on" data-f="all">All</button>
-    <button data-f="alps">🏔️ Swiss Alps</button>
-    <button data-f="como">🇮🇹 Lake Como</button>
-    <button data-f="lucerne">🌉 Lucerne</button>
-    <button data-f="zurich">🏙️ Zürich</button>
+<!-- 6 · BON VOYAGE -->
+<div class="page sky">
+  <div class="cloud" style="width:120px;height:30px;left:40px;top:70px"></div>
+  <div class="cloud" style="width:90px;height:22px;left:380px;top:120px"></div>
+  <div class="cloud" style="width:70px;height:18px;left:300px;top:40px"></div>
+  <div class="content" style="top:44px;text-align:center">
+    <div class="kicker">Tuesday, June 15</div>
+    <h2 style="font-size:40px">Bon Voyage! ✈️</h2>
+    <div class="script">Sleep on the plane, wake up in Italy</div>
   </div>
-
-  <div class="adv-grid" id="advGrid" style="text-align:left">
-    <div class="adv" data-c="alps" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Paragliding_1350361.jpg?width=800')">
-      <button class="heart" data-id="para" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Tandem Paragliding</h3><p>Fly with a pro pilot over Interlaken's lakes or the Lauterbrunnen Valley. About 20 minutes in the air.</p><div class="meter">Thrill: 🔥🔥🔥🔥🔥</div></div>
+  <div class="pass" style="top:178px">
+    <div class="main"><span class="air">Aer Lingus</span>
+      <div class="route"><b>BDL</b><div class="pl"><span>✈</span></div><b>DUB</b></div>
+      <div class="city"><span>Hartford</span><span>Dublin</span></div>
+      <div class="det"><div><i>Flight</i>EI 130</div><div><i>Departs</i>Tue 6:00 PM</div><div><i>Arrives</i>Wed 5:15 AM</div></div>
     </div>
-    <div class="adv" data-c="alps" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Sphinx_et_Jungfrau_-_img_06980.jpg?width=800')">
-      <button class="heart" data-id="jungfrau" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Jungfraujoch, Top of Europe</h3><p>Europe's highest train station: an ice palace, glacier views, and snow in June.</p><div class="meter">Wow factor: ⭐⭐⭐⭐⭐</div></div>
-    </div>
-    <div class="adv" data-c="alps" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/2006_Ojiya_balloon_festival_011.jpg?width=800')">
-      <button class="heart" data-id="balloon" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Hot Air Balloon Ride</h3><p>A sunrise float over the Bernese Oberland, with champagne toast optional (but encouraged).</p><div class="meter">Romance: 💕💕💕💕💕</div></div>
-    </div>
-    <div class="adv" data-c="alps" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/1_lauterbrunnen_valley_wengen_2022.jpg?width=800')">
-      <button class="heart" data-id="ebike" aria-label="Favorite">♡</button>
-      <div class="c"><h3>E-Bike the Lauterbrunnen Valley</h3><p>Cruise the "Valley of 72 Waterfalls" with a little electric help on the hills.</p><div class="meter">Effort: 🚲🚲 (thanks, battery)</div></div>
-    </div>
-    <div class="adv" data-c="alps" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Grindelwald_First.jpg?width=800')">
-      <button class="heart" data-id="first" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Grindelwald First Cliff Walk</h3><p>Walk a steel path bolted to the cliff, then zip down on the First Flyer or ride a mountain cart.</p><div class="meter">Thrill: 🔥🔥🔥🔥</div></div>
-    </div>
-    <div class="adv" data-c="alps" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Schilthorn_with_Bernese_Alps%2C_2012_August.jpg?width=800')">
-      <button class="heart" data-id="schilthorn" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Schilthorn – Piz Gloria</h3><p>Visit the revolving summit restaurant from the James Bond film. Order the "007 Brunch."</p><div class="meter">Bond level: 🍸🍸🍸🍸</div></div>
-    </div>
-    <div class="adv" data-c="alps" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Trummelbach.JPG?width=800')">
-      <button class="heart" data-id="trummel" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Trümmelbach Falls</h3><p>Ten glacier waterfalls thundering inside the mountain, reached by a tunnel lift.</p><div class="meter">Splash zone: 💦💦💦</div></div>
-    </div>
-    <div class="adv" data-c="alps" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/1_M%C3%BCrren_2022.jpg?width=800')">
-      <button class="heart" data-id="murren" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Village Hop: Mürren &amp; Gimmelwald</h3><p>Car-free cliff villages, cheese huts with honesty boxes, and plenty of cows with bells.</p><div class="meter">Chill: 😌😌😌😌😌</div></div>
-    </div>
-    <div class="adv" data-c="como" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg?width=800')">
-      <button class="heart" data-id="balbianello" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Villa del Balbianello</h3><p>The most famous villa on the lake, and a filming location for Star Wars and James Bond.</p><div class="meter">Wow factor: ⭐⭐⭐⭐⭐</div></div>
-    </div>
-    <div class="adv" data-c="como" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Tremezzo_-_Villa_Carlotta.jpg?width=800')">
-      <button class="heart" data-id="carlotta" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Villa Carlotta Gardens</h3><p>Terraced gardens full of azaleas, a bamboo forest, and neoclassical sculpture.</p><div class="meter">Flower power: 🌺🌺🌺🌺</div></div>
-    </div>
-    <div class="adv" data-c="lucerne" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Luzern_-_Mount_Pilatus_-_March_2019_%2801%29.jpg?width=800')">
-      <button class="heart" data-id="pilatus" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Mount Pilatus</h3><p>Ride the world's steepest cogwheel railway, then come back down by gondola.</p><div class="meter">Thrill: 🔥🔥🔥</div></div>
-    </div>
-    <div class="adv" data-c="lucerne" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Buergenstock_vidita_el_la_Pilato-Aertelfero_100.jpg?width=800')">
-      <button class="heart" data-id="hammetschwand" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Hammetschwand Lift</h3><p>Europe's highest outdoor elevator, right near Villa Honegg on the Bürgenstock. Great add-on to spa day!</p><div class="meter">Views: 👀👀👀👀👀</div></div>
-    </div>
-    <div class="adv" data-c="zurich" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Pfannenstiel_-_Z%C3%BCrichsee_-_Sihltal_-_Albis_Baldern_IMG_5316.jpg?width=800')">
-      <button class="heart" data-id="zsee" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Lake Zürich Sunset Cruise</h3><p>A short boat ride from Bürkliplatz for one last golden-hour glow.</p><div class="meter">Chill: 😌😌😌😌</div></div>
-    </div>
-    <div class="adv" data-c="zurich" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Fondue_dish.jpg?width=800')">
-      <button class="heart" data-id="fondue" aria-label="Favorite">♡</button>
-      <div class="c"><h3>Farewell Fondue</h3><p>Melted cheese, bread on long forks, and a small fee if you drop your cube. Swiss rules!</p><div class="meter">Cheese: 🧀🧀🧀🧀🧀</div></div>
-    </div>
+    <div class="stub"><div class="seat">PASSENGER</div><b>Mom</b><div class="seat">CLASS</div><b style="font-size:13px">Retired 😎</b></div>
   </div>
-  <p class="wish" id="wish">No favorites yet. Start tapping those hearts! 💘</p>
-</section>
-
-<!-- PACKING & FUN -->
-<section id="fun" class="fun">
-  <div class="center"><p class="eyebrow">the essentials</p><h2 class="section-title">Packing &amp; Phrasebook</h2></div>
-  <div class="two" style="margin-top:30px">
-    <div class="card pack">
-      <h3>🧳 Don't Forget...</h3>
-      <label><input type="checkbox" data-p="1"><span>Passports (valid 6+ months!)</span></label>
-      <label><input type="checkbox" data-p="2"><span>Swimsuit for the sky pool &amp; Villa Honegg spa</span></label>
-      <label><input type="checkbox" data-p="3"><span>Warm layers for Jungfraujoch ❄️</span></label>
-      <label><input type="checkbox" data-p="4"><span>Comfy walking shoes / light hiking boots</span></label>
-      <label><input type="checkbox" data-p="5"><span>Something fancy for the Fiescherblick dinner</span></label>
-      <label><input type="checkbox" data-p="6"><span>Plug adapters (Italy: Type L · Swiss: Type J)</span></label>
-      <label><input type="checkbox" data-p="7"><span>Sunglasses &amp; sunscreen</span></label>
-      <label><input type="checkbox" data-p="8"><span>Rain jacket (mountain weather changes fast)</span></label>
-      <label><input type="checkbox" data-p="9"><span>Extra room in the suitcase for chocolate 🍫</span></label>
+  <div style="text-align:center;margin-top:0;position:absolute;top:316px;left:0;right:0;font-family:'Caveat';font-size:20px;color:#5d6b70">☕ quick layover in Dublin, grab an Irish coffee!</div>
+  <div class="pass" style="top:350px">
+    <div class="main"><span class="air">Aer Lingus</span>
+      <div class="route"><b>DUB</b><div class="pl"><span>✈</span></div><b>LIN</b></div>
+      <div class="city"><span>Dublin</span><span>Milan Linate</span></div>
+      <div class="det"><div><i>Flight</i>EI 432</div><div><i>Departs</i>Wed 7:00 AM</div><div><i>Arrives</i>10:40 AM</div></div>
     </div>
-    <div class="card">
-      <h3>🗣️ Speak Like a Local</h3>
-      <div class="phrase"><span>Hello / Bye (Italy)</span><b>Ciao!</b></div>
-      <div class="phrase"><span>Cheers! (Italy)</span><b>Cin cin!</b></div>
-      <div class="phrase"><span>Another spritz, please</span><b>Un altro spritz, per favore</b></div>
-      <div class="phrase"><span>Hello (Swiss German)</span><b>Grüezi!</b></div>
-      <div class="phrase"><span>Thank you (Swiss German)</span><b>Merci vielmal</b></div>
-      <div class="phrase"><span>Cheers! (Switzerland)</span><b>Proscht! (eye contact!)</b></div>
-      <h3 style="margin-top:22px">🤓 Fun Facts</h3>
-      <ul class="facts">
-        <li>Lake Como is one of Europe's deepest lakes, over 1,300 ft deep.</li>
-        <li>Lucerne's Chapel Bridge dates back to the 1300s.</li>
-        <li>Wengen has no cars, so you get around by train, cable car, or on foot.</li>
-        <li>The Swiss eat roughly 20 lbs of chocolate per person each year. Let's help.</li>
-      </ul>
-    </div>
+    <div class="stub"><div class="seat">DESTINATION</div><b style="font-size:16px">La Dolce Vita</b><div class="barcode"></div></div>
   </div>
-</section>
+  <div class="content" style="top:500px">
+    <div class="info" style="margin-top:0">
+      <div><b>11:30 AM</b>🚘 Private Mercedes transfer with Bellagio Taxi</div>
+      <div><b>~1½ hours</b>Winding lakeside roads to Menaggio</div>
+    </div>
+    <p style="text-align:center;font-style:italic;color:#5d6b70">Arrive at the hotel around 1:00 PM. Ciao, Lake Como!</p>
+  </div>
+  <div class="pol" style="left:200px;top:590px;width:120px;height:110px;transform:rotate(-3deg)"><div class="ph" data-bg="wm:Bellagio_Promontory.jpg|400"></div><div class="cap">next stop!</div></div>
+</div>
 
-<footer>
-  <div class="big">Andiamo! Let's go! 🇮🇹🇨🇭</div>
-  <p>Italy &amp; Switzerland · June 15 – 24, 2027</p>
-  <small>Photos: Wikimedia Commons contributors, Hotel Du Lac Menaggio, Waldstätterhof, Villa Honegg, Hotel Fiescherblick, Lake Como by Boat &amp; Gotthard Panorama Express/SBB.</small>
-</footer>
+<!-- 7 · LAKE COMO OPENER -->
+<div class="page opener nonum" data-bgstage="wm:Sentiero_del_Viandante_DSC_6340_(14020554463).jpg|1200">
+  <div class="ph" data-bg="wm:Sentiero_del_Viandante_DSC_6340_(14020554463).jpg|1200"></div><div class="shade"></div>
+  <div class="flag">🇮🇹</div>
+  <div class="txt"><div class="chap">Chapter One</div><h1>Lake Como</h1><div class="sub">La Dolce Vita on the water</div><div class="when">June 16 – 19 · Menaggio, Italy</div></div>
+</div>
+
+<!-- 8 · ABOUT LAKE COMO -->
+<div class="page">
+  <div class="content" style="top:38px">
+    <div class="kicker">About the region</div>
+    <h2>Welcome to Lake Como</h2>
+    <p>Tucked into the foothills of the Alps, Lake Como is shaped like an upside-down "Y," with pastel villages tumbling down to the water and grand villas lining the shore. Menaggio sits right in the middle of the western shore, so <b>Bellagio</b> ("the Pearl of the Lake") and <b>Varenna</b> are just a short ferry ride away.</p>
+    <p>Expect palm trees next to snowy peaks, lemon and oleander in the gardens, and an aperitivo hour that's taken very seriously.</p>
+  </div>
+  <div class="pol" style="left:28px;top:318px;width:148px;height:160px;transform:rotate(-5deg)"><div class="tape"></div><div class="ph" data-bg="wm:Menaggio0002.jpg|500"></div><div class="cap">Menaggio</div></div>
+  <div class="pol" style="left:186px;top:306px;width:148px;height:160px;transform:rotate(3deg)"><div class="tape"></div><div class="ph" data-bg="wm:Villa_Melzi_(Bellagio)_-_DSC02854.JPG|500"></div><div class="cap">Bellagio</div></div>
+  <div class="pol" style="left:344px;top:320px;width:148px;height:160px;transform:rotate(-2deg)"><div class="tape"></div><div class="ph" data-bg="wm:Vecchio_Porto,_Varenna,_Italia.jpg|500"></div><div class="cap">Varenna</div></div>
+  <div class="facts" style="top:508px">
+    <h3>🤓 Did you know?</h3>
+    <ul>
+      <li>It's one of Europe's deepest lakes, at more than 1,300 ft deep.</li>
+      <li>The city of Como has been famous for its silk for centuries.</li>
+      <li>George Clooney has a villa here, so keep your eyes peeled. 😉</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 9 · HOTEL DU LAC -->
+<div class="page hotel">
+  <div class="ph big" data-bg="https://www.hoteldulacmenaggio.it/wp-content/uploads/2021/11/heade-home-01-1536x1167.jpg"></div>
+  <div class="badge">🏨 Our Hotel · Lake Como</div>
+  <div class="row">
+    <div class="ph" data-bg="https://www.hoteldulacmenaggio.it/wp-content/uploads/2021/11/home-box-hotel.jpg"></div>
+    <div class="ph" data-bg="https://www.hoteldulacmenaggio.it/wp-content/uploads/2021/11/home-box-sky-pool.jpg"></div>
+    <div class="ph" data-bg="https://www.hoteldulacmenaggio.it/wp-content/uploads/2021/11/home-box-depandance.jpg"></div>
+  </div>
+  <div class="content" style="top:402px">
+    <h2>Hotel Du Lac Menaggio</h2>
+    <div class="script">Lakefront living, Italian style</div>
+    <span class="nights">Jun 16 – 19 · 3 nights</span>
+    <p>Right on the lakefront in the heart of Menaggio. Step out the door to the lakeside promenade, the piazza, and the ferry dock. The rooftop sky pool is the place to be at sunset, spritz in hand.</p>
+    <div class="perks"><span>🌊 Lake views</span><span>🏊 Rooftop sky pool</span><span>⛴️ Steps to the ferry</span><span>☕ Piazza cafés</span></div>
+    <p style="font-size:12px;margin-top:10px">📍 Via Giuseppe Mazzini 27, Menaggio · <a href="https://www.hoteldulacmenaggio.it/en/" target="_blank" rel="noopener">hotel website</a></p>
+  </div>
+</div>
+
+<!-- 10 · WELCOME AFTERNOON -->
+<div class="page">
+  <div class="ph hero" data-bg="wm:Menaggio_Lago_di_Como.jpg|1000"></div>
+  <div class="stamp" style="top:22px;right:24px"><small>Wed</small><b>16</b><i>1:30 PM</i></div>
+  <div class="pol" style="left:330px;top:190px;width:150px;height:165px;transform:rotate(6deg)"><div class="tape"></div><div class="ph" data-bg="wm:Gelato_in_Italy.jpg|500"></div><div class="cap">gelato #1 of many</div></div>
+  <div class="content" style="top:282px;right:200px">
+    <div class="kicker">Activity · Menaggio</div>
+    <h2>Benvenuta, Mom!</h2>
+    <div class="script">First afternoon: totally free</div>
+  </div>
+  <div class="content" style="top:395px">
+    <p>No plans, no schedule, just Lake Como. Wander the <b>lungolago</b> (lakefront promenade), people-watch from a café on Piazza Garibaldi, and get your first scoop of real Italian gelato. Then find a lakeside table for an Aperol spritz as the sun goes down.</p>
+    <div class="info"><div><b>Pace</b>Very, very slow 🐢</div><div><b>Must do</b>Gelato + spritz</div><div><b>Dress code</b>Sunglasses</div></div>
+    <div class="tip"><b>Retirement Rule #1:</b> Naps are mandatory on day one. Get some sun to beat the jet lag, then have an early night.</div>
+  </div>
+</div>
+
+<!-- 11 · BOAT TOUR -->
+<div class="page">
+  <div class="mosaic">
+    <div class="ph" data-bg="https://www.lakecomobyboat.it/wp-content/uploads/2024/08/Boat-47-1-scaled.jpg"></div>
+    <div class="ph" data-bg="https://www.lakecomobyboat.it/wp-content/uploads/2023/10/The_unique_villas-2-850x1024.jpg"></div>
+    <div class="ph" data-bg="https://www.lakecomobyboat.it/wp-content/uploads/2023/10/Explore_te_gardens-850x1024.jpg"></div>
+  </div>
+  <div class="stamp blue" style="top:250px;right:30px"><small>Thu</small><b>17</b><i>11:00 AM</i></div>
+  <div class="content" style="top:316px">
+    <div class="kicker">Activity · On the water</div>
+    <h2>Private Boat Tour &amp; Lunch</h2>
+    <div class="script">Feeling very George Clooney today 🛥️</div>
+    <p>A private boat, a local captain, and the most beautiful lake in Italy, all to ourselves. Here's how the day goes:</p>
+    <div class="info">
+      <div><b>Part 1 · 2 hrs</b>🏛️ Cruise past the famous villas</div>
+      <div><b>Part 2 · 90 min</b>🍝 Long lakeside lunch</div>
+      <div><b>Part 3 · 2 hrs</b>🌸 Wander the villa gardens</div>
+    </div>
+    <div class="tip"><b>Look for:</b> Villa del Balbianello, a filming location for <i>Star Wars</i> and <i>Casino Royale</i>. Bring sunscreen, a hat, and a light layer for the breeze.</div>
+  </div>
+</div>
+
+<!-- 12 · COOKING CLASS -->
+<div class="page">
+  <div class="ph hero" data-bg="wm:Hand-cutting-pasta.jpg|1000"></div>
+  <div class="stamp" style="top:22px;left:24px;transform:rotate(-8deg)"><small>Fri</small><b>18</b><i>9:00 AM</i></div>
+  <div class="pol" style="left:326px;top:170px;width:150px;height:160px;transform:rotate(5deg)"><div class="tape"></div><div class="ph" data-bg="wm:Tiramisu_-_Raffaele_Diomede.jpg|500"></div><div class="cap">tiramisù time</div></div>
+  <div class="content" style="top:280px;right:200px">
+    <div class="kicker">Activity · Hands-on</div>
+    <h2>Italian Cooking Class</h2>
+    <div class="script">Knead it. Roll it. Eat it.</div>
+  </div>
+  <div class="content" style="top:396px">
+    <p>Roll up your sleeves with a local chef. You'll make fresh pasta from scratch (flour, eggs, and a lot of laughing), a simple sauce, and probably tiramisù. Then you sit down and eat everything you made, with a glass of local wine.</p>
+    <div class="info"><div><b>You'll learn</b>Fresh pasta 🍝</div><div><b>You'll eat</b>All of it</div><div><b>You'll skip</b>The dishes 🙌</div></div>
+    <div class="tip"><b>Best part:</b> For once, someone else is doing the cleanup. Bring the recipe home and show it off at the next family dinner.</div>
+  </div>
+  <div class="pol" style="left:40px;top:604px;width:96px;height:96px;transform:rotate(-6deg);padding-bottom:8px"><div class="ph" data-bg="wm:Nests_of_tagliatelle_bolognesi.jpg|300"></div></div>
+</div>
+
+<!-- 13 · FERRY HOPPING -->
+<div class="page">
+  <div class="mosaic">
+    <div class="ph" data-bg="wm:Varenna_20260811.jpg|900"></div>
+    <div class="ph" data-bg="wm:BellagioPromontorio.jpg|500"></div>
+    <div class="ph" data-bg="wm:View_of_Lake_Como_from_Villa_Monastero,_Varenna.jpg|500"></div>
+  </div>
+  <div class="stamp green" style="top:250px;right:30px"><small>Fri</small><b>18</b><i>Afternoon</i></div>
+  <div class="content" style="top:316px">
+    <div class="kicker">Activity · Town hopping</div>
+    <h2>Ferry-Hop the Lake</h2>
+    <div class="script">Menaggio → Bellagio → Varenna ⛴️</div>
+    <p>The public ferries run between three gorgeous towns in about 15 minutes per hop. In <b>Bellagio</b>, climb the cobbled stair-streets full of silk shops and visit the lakeside gardens of <b>Villa Melzi</b>. In <b>Varenna</b>, stroll the <i>Passeggiata degli Innamorati</i> (the Lovers' Walk) along the water and find an aperitivo with a view.</p>
+    <div class="info"><div><b>Ticket</b>Day pass = unlimited hops</div><div><b>Ride</b>~15 min each way</div><div><b>Vibe</b>Postcard after postcard</div></div>
+    <div class="tip"><b>Bonus:</b> The gardens of <b>Villa Monastero</b> in Varenna stretch along the lake for over a mile. Lemon trees galore! 🍋</div>
+  </div>
+</div>
+
+<!-- 14 · TASTE OF LAKE COMO -->
+<div class="page">
+  <div class="content" style="top:40px">
+    <div class="kicker">Eat like a local</div>
+    <h2>A Taste of Lake Como</h2>
+    <div class="script">Calories don't count on vacation. That's science.</div>
+  </div>
+  <div class="pol" style="left:30px;top:160px;width:220px;height:200px;transform:rotate(-4deg)"><div class="tape"></div><div class="ph" data-bg="wm:Risotto_giallo_(6954045202).jpg|600"></div><div class="cap">risotto</div></div>
+  <div class="pol" style="left:270px;top:150px;width:210px;height:200px;transform:rotate(4deg)"><div class="tape"></div><div class="ph" data-bg="wm:Aperol_Spritz_aboard_Viking_Mariella.jpg|600"></div><div class="cap">spritz o'clock</div></div>
+  <div class="pol" style="left:44px;top:388px;width:190px;height:170px;transform:rotate(3deg)"><div class="ph" data-bg="wm:Delicious_Gelato_on_display.jpg|600"></div><div class="cap">gelato flights</div></div>
+  <div class="pol" style="left:280px;top:380px;width:190px;height:170px;transform:rotate(-3deg)"><div class="ph" data-bg="wm:Ravioli-casalinghi-con-la-ricotta.JPG|600"></div><div class="cap">homemade ravioli</div></div>
+  <div class="facts" style="top:580px">
+    <h3>Must-try list ✅</h3>
+    <ul style="columns:2;column-gap:18px">
+      <li><b>Risotto al pesce persico</b> (lake perch)</li><li><b>Polenta</b>, a mountain classic</li>
+      <li><b>Gelato</b>, daily (required)</li><li><b>Limoncello</b> after dinner</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 15 · LUCERNE OPENER -->
+<div class="page opener nonum" data-bgstage="wm:Luzern_Kapellbrücke_1180623.jpg|1200">
+  <div class="ph" data-bg="wm:Luzern_Kapellbrücke_1180623.jpg|1200"></div><div class="shade"></div>
+  <div class="flag">🇨🇭</div>
+  <div class="txt"><div class="chap">Chapter Two</div><h1>Lucerne</h1><div class="sub">Covered bridges, a fairy-tale old town &amp; a spa in the sky</div><div class="when">June 19 – 20 · Lucerne, Switzerland</div></div>
+</div>
+
+<!-- 16 · ABOUT LUCERNE -->
+<div class="page">
+  <div class="content" style="top:38px">
+    <div class="kicker">About the region</div>
+    <h2>Welcome to Lucerne</h2>
+    <p>Lucerne might be the prettiest city in Switzerland. It sits where the River Reuss flows out of Lake Lucerne, with snowy peaks all around. The car-free Old Town is full of painted buildings, flower-covered wooden bridges, and medieval towers along the old city wall.</p>
+    <p>It's also the gateway to central Switzerland's famous mountains, <b>Pilatus</b>, <b>Rigi</b>, and the <b>Bürgenstock</b>, where spa day happens!</p>
+  </div>
+  <div class="pol" style="left:28px;top:318px;width:148px;height:160px;transform:rotate(-4deg)"><div class="tape"></div><div class="ph" data-bg="wm:Lion_Monument.jpg|500"></div><div class="cap">Lion Monument</div></div>
+  <div class="pol" style="left:186px;top:308px;width:148px;height:160px;transform:rotate(3deg)"><div class="tape"></div><div class="ph" data-bg="wm:Luzern_-_Museggmauer_mit_Zeitturm_und_Wachturm.jpg|500"></div><div class="cap">Musegg Wall</div></div>
+  <div class="pol" style="left:344px;top:322px;width:148px;height:160px;transform:rotate(-3deg)"><div class="tape"></div><div class="ph" data-bg="wm:View_from_Pilatus,_retouched.jpg|500"></div><div class="cap">view from Pilatus</div></div>
+  <div class="facts" style="top:508px">
+    <h3>🤓 Did you know?</h3>
+    <ul>
+      <li>The Chapel Bridge dates to the 1300s, making it Europe's oldest covered wooden bridge.</li>
+      <li>Mark Twain called the Lion Monument "the most mournful and moving piece of stone in the world."</li>
+      <li>The lake's German name, <i>Vierwaldstättersee</i>, means "Lake of the Four Forested Cantons."</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 17 · GOTTHARD PANORAMA EXPRESS -->
+<div class="page">
+  <div class="mosaic">
+    <div class="ph" data-bg="https://images.contenthub.dev/s54wddymsrke/2d814815bcaf45d1be0264795a1e26d2/Gotthard%20Panorama%20Express_Fl%C3%BCelen%20From%20boat%20to%20train%C2%A9SBB%20CFF%20FFS.jpg?w=1200"></div>
+    <div class="ph" data-bg="wm:SBB_Re_420_200_(51888124338).jpg|500"></div>
+    <div class="ph" data-bg="wm:LakeLucerne.jpg|500"></div>
+  </div>
+  <div class="stamp" style="top:250px;right:30px"><small>Sat</small><b>19</b><i>9:20 AM</i></div>
+  <div class="content" style="top:316px">
+    <div class="kicker">Activity · Travel day</div>
+    <h2>Gotthard Panorama Express</h2>
+    <div class="script">Part train, part boat, all views 🚂⛴️</div>
+    <p>One of the great scenic journeys of Europe. A first-class panorama train climbs from the palm trees of southern Switzerland up the historic Gotthard line, through spiral tunnels and over dramatic bridges. Then at Flüelen you swap rails for a classic lake steamer and glide across Lake Lucerne, right into town.</p>
+    <div class="info"><div><b>Duration</b>~5½ hours</div><div><b>Arrive</b>2:47 PM</div><div><b>Seat</b>Window, obviously</div></div>
+    <div class="tip"><b>Watch for:</b> the little church at <b>Wassen</b>, which you'll see <i>three times</i> from three different heights as the train loops around the mountain. <b>Reminder:</b> seats open for booking in January!</div>
+  </div>
+</div>
+
+<!-- 18 · HOTEL WALDSTÄTTERHOF -->
+<div class="page hotel">
+  <div class="ph big" data-bg="https://cdn.prod.website-files.com/69c52487504fb513161d4a3c/69c550940033e4762a1a974c_hero-bg-p-1080.jpg"></div>
+  <div class="badge">🏨 Our Hotel · Lucerne</div>
+  <div class="row">
+    <div class="ph" data-bg="https://cdn.prod.website-files.com/69c52487504fb513161d4a3c/69c56ee514290b54bfcf1f8f_WSH_web-042-qw6nt6a3y559n7gab0g5hn3wbcgmnev80uwa6j9gm8-p-800.jpg"></div>
+    <div class="ph" data-bg="https://cdn.prod.website-files.com/69c52487504fb513161d4a3c/69c6d676baf30a16ffe4688b_WSH_web-036-qw6nxptyjlrq2r6ym2qfs8bd7v719chwa9qlcx1jfs.jpg"></div>
+    <div class="ph" data-bg="https://cdn.prod.website-files.com/69c52487504fb513161d4a3c/69c6d9556223ca3508aac1b6_WSH_web-072-p-1080.jpg"></div>
+  </div>
+  <div class="content" style="top:402px">
+    <h2>Waldstätterhof</h2>
+    <div class="script">Swiss Quality Hotel · classic Lucerne charm</div>
+    <span class="nights">Jun 19 – 20 · 1 night</span>
+    <p>An elegant, historic hotel in a perfect spot, just a few minutes' walk from the train station, the lakefront, and the Chapel Bridge. Drop the bags and go explore Lucerne's Old Town on foot.</p>
+    <div class="perks"><span>🚉 Steps from the station</span><span>🌉 Walk to Old Town</span><span>🌊 Near the lake</span></div>
+    <p style="font-size:12px;margin-top:10px">📍 Zentralstrasse 4, Lucerne · <a href="https://www.hotel-waldstaetterhof.ch/en" target="_blank" rel="noopener">hotel website</a></p>
+  </div>
+</div>
+
+<!-- 19 · LUCERNE EVENING -->
+<div class="page">
+  <div class="ph hero" data-bg="wm:Kapellbruecke.JPG|1000"></div>
+  <div class="stamp blue" style="top:22px;right:24px"><small>Sat</small><b>19</b><i>Evening</i></div>
+  <div class="pol" style="left:330px;top:180px;width:150px;height:165px;transform:rotate(5deg)"><div class="tape"></div><div class="ph" data-bg="wm:Lucern_lion_night.jpg|500"></div><div class="cap">the lion at night</div></div>
+  <div class="content" style="top:282px;right:200px">
+    <div class="kicker">Activity · Lucerne</div>
+    <h2>Golden Hour in Lucerne</h2>
+    <div class="script">An Old Town evening stroll</div>
+  </div>
+  <div class="content" style="top:396px">
+    <p>Walk across the flower-lined <b>Chapel Bridge</b> and look up at the painted panels in the rafters. Pay a visit to the <b>Lion Monument</b>, then wander the painted squares of the Old Town. End with a cozy <b>cheese fondue</b> dinner, because you're in Switzerland now.</p>
+    <div class="info"><div><b>Walk</b>Chapel Bridge 🌉</div><div><b>See</b>Lion Monument 🦁</div><div><b>Eat</b>Fondue 🧀</div></div>
+    <div class="tip"><b>Fondue rule:</b> drop your bread in the pot and tradition says you buy the next round. Hold on tight! 😄</div>
+  </div>
+  <div class="pol" style="left:40px;top:606px;width:96px;height:96px;transform:rotate(-6deg);padding-bottom:8px"><div class="ph" data-bg="wm:Fondue_dish.jpg|300"></div></div>
+</div>
+
+<!-- 20 · VILLA HONEGG SPA -->
+<div class="page">
+  <div class="mosaic">
+    <div class="ph" data-bg="https://villa-honegg.ch/static/images/Hotel-Villa-Honegg.62c28e2140ff.jpg"></div>
+    <div class="ph" data-bg="wm:Buergenstock_vidita_el_la_Pilato-Aertelfero_100.jpg|500"></div>
+    <div class="ph" data-bg="wm:Luzern_Bürgenstock_Hammetschwand_lift.jpg|500"></div>
+  </div>
+  <div class="stamp green" style="top:250px;right:30px"><small>Sun</small><b>20</b><i>8:00 AM</i></div>
+  <div class="content" style="top:316px">
+    <div class="kicker">Activity · Pure relaxation</div>
+    <h2>Spa Day at Villa Honegg</h2>
+    <div class="script">That infinity pool from Instagram? That one. 🧖‍♀️</div>
+    <p>Perched high on the Bürgenstock, about 3,000 ft above Lake Lucerne, Villa Honegg is home to one of the most photographed pools in the world: a heated outdoor infinity pool that looks out over the lake and the mountains.</p>
+    <div class="info"><div><b>Spa time</b>~4 hours</div><div><b>Then</b>30 min in the lounge</div><div><b>Lunch</b>90 min, unhurried</div></div>
+    <div class="tip"><b>Retirement Rule #2:</b> Spa days count as cardio. <b>Later:</b> 4:00 PM mountain trains to Wengen (~2¾ hrs), arriving around 7 PM. 🚆</div>
+  </div>
+</div>
+
+<!-- 21 · JUNGFRAU OPENER -->
+<div class="page opener nonum" data-bgstage="wm:Wengen_and_Jungfrau_in_summer.jpg|1200">
+  <div class="ph" data-bg="wm:Wengen_and_Jungfrau_in_summer.jpg|1200"></div><div class="shade"></div>
+  <div class="flag">🏔️</div>
+  <div class="txt"><div class="chap">Chapter Three</div><h1>The Jungfrau Region</h1><div class="sub">Wengen · Lauterbrunnen · Grindelwald</div><div class="when">June 20 – 23 · Bernese Oberland</div></div>
+</div>
+
+<!-- 22 · ABOUT JUNGFRAU -->
+<div class="page">
+  <div class="content" style="top:38px">
+    <div class="kicker">About the region</div>
+    <h2>Into the Alps</h2>
+    <p>This is the Switzerland of storybooks. Three legendary peaks, the <b>Eiger</b>, <b>Mönch</b>, and <b>Jungfrau</b> (the Ogre, the Monk, and the Maiden), tower over green meadows full of cowbells. Below them is the <b>Lauterbrunnen Valley</b>, with sheer cliffs and 72 waterfalls.</p>
+    <p>Home base is <b>Wengen</b>, a car-free village on a sunny ledge above the valley. You get around by cogwheel train, cable car, and on foot.</p>
+  </div>
+  <div class="pol" style="left:28px;top:318px;width:148px;height:160px;transform:rotate(-4deg)"><div class="tape"></div><div class="ph" data-bg="wm:LauterbrunnenValley.jpg|500"></div><div class="cap">Lauterbrunnen</div></div>
+  <div class="pol" style="left:186px;top:306px;width:148px;height:160px;transform:rotate(3deg)"><div class="tape"></div><div class="ph" data-bg="wm:North_face.jpg|500"></div><div class="cap">the Eiger</div></div>
+  <div class="pol" style="left:344px;top:320px;width:148px;height:160px;transform:rotate(-3deg)"><div class="tape"></div><div class="ph" data-bg="wm:Wengen_and_Lauterbrunnen_valley_from_Mannlichen.jpg|500"></div><div class="cap">Wengen from above</div></div>
+  <div class="facts" style="top:508px">
+    <h3>🤓 Did you know?</h3>
+    <ul>
+      <li>J.R.R. Tolkien hiked here in 1911, and the valley is said to have inspired Rivendell.</li>
+      <li>Legend says the Monk stands between the Ogre and the Maiden to protect her.</li>
+      <li>Wengen hosts the famous Lauberhorn ski race every January.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 23 · HOTEL BELVEDERE -->
+<div class="page hotel">
+  <div class="ph big" data-bg="https://www.beaumier.com/media/bv5bdokt/beaumier_grandhotelbelvedere_exterior_jonathanducrest_dscf2473.jpg?width=1200"></div>
+  <div class="badge">🏨 Our Hotel · Wengen</div>
+  <div class="row">
+    <div class="ph" data-bg="https://www.beaumier.com/media/bj5ddvz4/beaumier_grandhotelbelvedere_pool_jonathanducrest_dscf2562-1.jpg?width=600"></div>
+    <div class="ph" data-bg="https://www.beaumier.com/media/pnecmjit/beaumier_grandhotelbelvedere_20250707_room_44_benoitlinero-dscf3073.jpg?width=600"></div>
+    <div class="ph" data-bg="https://www.beaumier.com/media/jojnwiho/beaumier_grandhotelbelvedere_20250707_spa_benoitlinero-dscf2948.jpg?width=600"></div>
+  </div>
+  <div class="content" style="top:402px">
+    <h2>Grand Hotel Belvedere</h2>
+    <div class="script">A Belle Époque grand hotel, beautifully restored</div>
+    <span class="nights">Jun 20 – 23 · 3 nights</span>
+    <p>A historic grand hotel in car-free Wengen, with sweeping views of the Jungfrau and the Lauterbrunnen Valley. After a big mountain day, come back to the pool and spa, then relax on the terrace.</p>
+    <div class="perks"><span>🏔️ Jungfrau views</span><span>🏊 Pool</span><span>💆 Spa</span><span>🚞 Car-free village</span></div>
+    <p style="font-size:12px;margin-top:10px">📍 Wengen, Bernese Oberland · <a href="https://www.belvedere-wengen.ch/en/" target="_blank" rel="noopener">hotel website</a></p>
+  </div>
+</div>
+
+<!-- 24 · CHOOSE YOUR ADVENTURE -->
+<div class="page">
+  <div class="content" style="top:36px">
+    <div class="kicker">Mon · Tue · Wed mornings</div>
+    <h2>Choose Your Own Adventure!</h2>
+    <p style="margin-top:4px">Three open mornings in the Alps. Will it be the Top of Europe, flying off a mountain, or a slow village stroll with cheese? <b>Tap one to read more.</b></p>
+  </div>
+  <div class="content tiles" style="top:186px">
+    <div class="tile" data-goto="25"><div class="ph" data-bg="wm:Sphinx_et_Jungfrau_-_img_06980.jpg|400"></div><span>🚞 Jungfraujoch<i>Top of Europe · p.25</i></span></div>
+    <div class="tile" data-goto="26"><div class="ph" data-bg="wm:Paragliding_1350361.jpg|400"></div><span>🪂 Paragliding<i>fly like a bird · p.26</i></span></div>
+    <div class="tile" data-goto="27"><div class="ph" data-bg="wm:Cappadociasunrise.jpg|400"></div><span>🎈 Hot Air Balloon<i>float at sunrise · p.27</i></span></div>
+    <div class="tile" data-goto="28"><div class="ph" data-bg="wm:DJI_0267-Lauterbrunnen_Valley_110622.jpg|400"></div><span>🚲 E-Bike the Valley<i>72 waterfalls · p.28</i></span></div>
+    <div class="tile" data-goto="29"><div class="ph" data-bg="wm:1_Mürren_2022.jpg|400"></div><span>🏡 Village Hop<i>Mürren &amp; Gimmelwald · p.29</i></span></div>
+    <div class="tile" data-goto="30"><div class="ph" data-bg="wm:Grindelwald_First.jpg|400"></div><span>🧗 Grindelwald First<i>cliff walk &amp; zipline · p.30</i></span></div>
+    <div class="tile" data-goto="31"><div class="ph" data-bg="wm:Schilthorn_with_Bernese_Alps,_2012_August.jpg|400"></div><span>🍸 Schilthorn<i>James Bond's peak · p.31</i></span></div>
+    <div class="tile" data-goto="32"><div class="ph" data-bg="wm:Trummelbach.JPG|400"></div><span>💦 Trümmelbach Falls<i>inside the mountain · p.32</i></span></div>
+  </div>
+</div>
+
+<!-- 25 · JUNGFRAUJOCH -->
+<div class="page">
+  <div class="mosaic">
+    <div class="ph" data-bg="wm:Sphinx_et_Jungfrau_-_img_06980.jpg|900"></div>
+    <div class="ph" data-bg="wm:Jungfraujoch_090425.jpg|500"></div>
+    <div class="ph" data-bg="wm:JB_BDhe_4-8_Kleine_Scheidegg_-_Eigergletscher.jpg|500"></div>
+  </div>
+  <div class="stamp" style="top:250px;right:30px"><small>Adventure</small><b>#1</b><i>Full morning</i></div>
+  <div class="content" style="top:316px">
+    <div class="kicker">Excursion <span class="opt">Option</span></div>
+    <h2>Jungfraujoch: Top of Europe</h2>
+    <div class="script">Snowball fight in June? Yes please ❄️</div>
+    <p>From Wengen, ride the train up to Kleine Scheidegg, then take the century-old Jungfrau Railway <i>through</i> the Eiger to Europe's highest train station at 11,333 ft. Up top: the glittering <b>Ice Palace</b>, the <b>Sphinx</b> observation deck over the Aletsch Glacier (the longest in the Alps), and a Lindt chocolate shop in the clouds.</p>
+    <div class="info"><div><b>Altitude</b>11,333 ft</div><div><b>Plan</b>~5–6 hrs round trip</div><div class="meter" style="margin:0">Wow ⭐⭐⭐⭐⭐</div></div>
+    <div class="tip"><b>Pro tip:</b> Go early on a clear day and check the summit webcam first. Bring a warm layer, sunglasses, and take it slow (the air is thin!).</div>
+  </div>
+</div>
+
+<!-- 26 · PARAGLIDING -->
+<div class="page">
+  <div class="ph hero" data-bg="wm:Paragliding_1350361.jpg|1000"></div>
+  <div class="stamp blue" style="top:22px;right:24px"><small>Adventure</small><b>#2</b><i>~2 hrs</i></div>
+  <div class="pol" style="left:330px;top:180px;width:150px;height:165px;transform:rotate(5deg)"><div class="tape"></div><div class="ph" data-bg="wm:Interlaken_aer.jpg|500"></div><div class="cap">the view below</div></div>
+  <div class="content" style="top:282px;right:200px">
+    <div class="kicker">Excursion <span class="opt">Option</span></div>
+    <h2>Tandem Paragliding</h2>
+    <div class="script">Retired? Time to fly. 🪂</div>
+  </div>
+  <div class="content" style="top:396px">
+    <p>Strap in with a certified pilot, take a few running steps... and you're soaring over turquoise lakes, waterfalls, and glaciers. Interlaken is one of the world's favorite places to paraglide. You do zero work: just sit back, smile for the GoPro, and enjoy the silence.</p>
+    <div class="info"><div><b>Air time</b>~15–20 min</div><div><b>Experience</b>None needed</div><div class="meter" style="margin:0">Thrill 🔥🔥🔥🔥🔥</div></div>
+    <div class="tip"><b>Good to know:</b> Flights depend on the weather, so book for the first morning. That leaves backup days if the clouds roll in.</div>
+  </div>
+</div>
+
+<!-- 27 · HOT AIR BALLOON -->
+<div class="page">
+  <div class="ph hero" data-bg="wm:Cappadociasunrise.jpg|1000"></div>
+  <div class="stamp gold" style="top:22px;left:24px;transform:rotate(-8deg)"><small>Adventure</small><b>#3</b><i>Sunrise</i></div>
+  <div class="pol" style="left:330px;top:180px;width:150px;height:165px;transform:rotate(5deg)"><div class="tape"></div><div class="ph" data-bg="wm:Goldswil-Viadukt_Panorama_mit_Interlaken_im_Hintergrund_2.jpg|500"></div><div class="cap">lakes &amp; peaks</div></div>
+  <div class="content" style="top:282px;right:200px">
+    <div class="kicker">Excursion <span class="opt">Option</span></div>
+    <h2>Hot Air Balloon Ride</h2>
+    <div class="script">The gentlest way to fly 🎈</div>
+  </div>
+  <div class="content" style="top:396px">
+    <p>If paragliding sounds like a bit much, a balloon is the dreamy alternative. Lift off around sunrise and drift silently over the Bernese Oberland, with lakes shimmering below and the big peaks glowing pink in the morning light. Many flights end with a traditional champagne toast. 🥂</p>
+    <div class="info"><div><b>Flight</b>~1 hour aloft</div><div><b>Start</b>Very early ☀️</div><div class="meter" style="margin:0">Romance 💕💕💕💕💕</div></div>
+    <div class="tip"><b>Book early:</b> balloon flights are small, popular, and depend on the weather. Ask about pickup from Wengen or Interlaken.</div>
+  </div>
+</div>
+
+<!-- 28 · E-BIKE -->
+<div class="page">
+  <div class="mosaic">
+    <div class="ph" data-bg="wm:DJI_0267-Lauterbrunnen_Valley_110622.jpg|900"></div>
+    <div class="ph" data-bg="wm:Lauterbrunnental2.jpg|500"></div>
+    <div class="ph" data-bg="wm:1_lauterbrunnen_valley_2012b.jpg|500"></div>
+  </div>
+  <div class="stamp green" style="top:250px;right:30px"><small>Adventure</small><b>#4</b><i>Half day</i></div>
+  <div class="content" style="top:316px">
+    <div class="kicker">Excursion <span class="opt">Option</span></div>
+    <h2>E-Bike the Lauterbrunnen Valley</h2>
+    <div class="script">All of the views, none of the sweat 🚲</div>
+    <p>Rent an e-bike in Lauterbrunnen and cruise the flat valley floor toward Stechelberg, past Staubbach Falls, wildflower meadows, wooden chalets, and waterfall after waterfall pouring off the cliffs. The little motor handles the hills, so you can enjoy the view.</p>
+    <div class="info"><div><b>Distance</b>~5 mi each way</div><div><b>Stops</b>Waterfalls &amp; cafés</div><div class="meter" style="margin:0">Effort 🚲🚲 (thanks, battery)</div></div>
+    <div class="tip"><b>Combine it:</b> Stop at <b>Trümmelbach Falls</b> on the way (p.32). It's right on the route!</div>
+  </div>
+</div>
+
+<!-- 29 · MÜRREN & GIMMELWALD -->
+<div class="page">
+  <div class="ph hero" data-bg="wm:1_Mürren_2022.jpg|1000"></div>
+  <div class="stamp" style="top:22px;right:24px"><small>Adventure</small><b>#5</b><i>Easy day</i></div>
+  <div class="pol" style="left:330px;top:180px;width:150px;height:165px;transform:rotate(5deg)"><div class="tape"></div><div class="ph" data-bg="wm:Gspaltenhorn_seen_from_gimmelwald.jpg|500"></div><div class="cap">tiny Gimmelwald</div></div>
+  <div class="content" style="top:282px;right:200px">
+    <div class="kicker">Excursion <span class="opt">Option</span></div>
+    <h2>Village Hop: Mürren &amp; Gimmelwald</h2>
+    <div class="script">Cowbells &amp; cliffside chalets 🐄</div>
+  </div>
+  <div class="content" style="top:410px">
+    <p>Across the valley from Wengen, the car-free village of <b>Mürren</b> sits on a cliff edge with jaw-dropping views of the Eiger, Mönch, and Jungfrau. Walk down the gentle path to tiny <b>Gimmelwald</b>, where farmers sell cheese and syrup from honesty boxes. Ride the little Allmendhubel funicular up for a flower-meadow picnic.</p>
+    <div class="info"><div><b>Getting there</b>Train + cable car</div><div><b>Walk</b>Easy, mostly downhill</div><div class="meter" style="margin:0">Chill 😌😌😌😌😌</div></div>
+  </div>
+</div>
+
+<!-- 30 · GRINDELWALD FIRST -->
+<div class="page">
+  <div class="mosaic">
+    <div class="ph" data-bg="wm:Grindelwald_First.jpg|900"></div>
+    <div class="ph" data-bg="wm:View_from_First.jpg|500"></div>
+    <div class="ph" data-bg="wm:Alphorns_Grindelwald.jpg|500"></div>
+  </div>
+  <div class="stamp blue" style="top:250px;right:30px"><small>Adventure</small><b>#6</b><i>Half day</i></div>
+  <div class="content" style="top:316px">
+    <div class="kicker">Excursion <span class="opt">Option</span></div>
+    <h2>Grindelwald First</h2>
+    <div class="script">Cliff walks, ziplines &amp; mountain carts</div>
+    <p>Ride the gondola up from Grindelwald to <b>First</b> and step onto the <b>First Cliff Walk</b>, a steel walkway bolted to the side of the mountain that ends on a platform over thin air. Feeling brave? Zip back down on the <b>First Flyer</b>, or roll down the slopes on a <b>mountain cart</b>. Or just hike an hour to the mirror-like <b>Bachalpsee</b> lake.</p>
+    <div class="info"><div><b>Gondola</b>~25 min up</div><div><b>Hike</b>Bachalpsee ~1 hr</div><div class="meter" style="margin:0">Thrill 🔥🔥🔥🔥</div></div>
+    <div class="tip"><b>Pair it:</b> Grindelwald is also home to the celebration dinner (p.33). Make it a full Grindelwald day!</div>
+  </div>
+</div>
+
+<!-- 31 · SCHILTHORN -->
+<div class="page">
+  <div class="ph hero" data-bg="wm:Schilthorn_with_Bernese_Alps,_2012_August.jpg|1000"></div>
+  <div class="stamp gold" style="top:22px;left:24px;transform:rotate(-8deg)"><small>Adventure</small><b>#7</b><i>Half day</i></div>
+  <div class="pol" style="left:330px;top:180px;width:150px;height:165px;transform:rotate(5deg)"><div class="tape"></div><div class="ph" data-bg="wm:Schilthorn,_Piz_Gloria.jpg|500"></div><div class="cap">Piz Gloria</div></div>
+  <div class="content" style="top:282px;right:200px">
+    <div class="kicker">Excursion <span class="opt">Option</span></div>
+    <h2>Schilthorn: Piz Gloria</h2>
+    <div class="script">Shaken, not stirred 🍸</div>
+  </div>
+  <div class="content" style="top:396px">
+    <p>Take the cable cars up from Mürren to the 9,744-ft summit of the Schilthorn, home of <b>Piz Gloria</b>, the revolving restaurant from the 1969 James Bond film <i>On Her Majesty's Secret Service</i>. Have brunch while the restaurant slowly turns past more than 200 peaks, then visit the fun Bond World exhibit.</p>
+    <div class="info"><div><b>Summit</b>9,744 ft</div><div><b>Restaurant</b>Spins 360°</div><div class="meter" style="margin:0">Bond level 🍸🍸🍸🍸</div></div>
+    <div class="tip"><b>Thrill bonus:</b> At the halfway station (Birg), try the <b>Thrill Walk</b>, a cliffside path with a glass floor and a tightrope bridge!</div>
+  </div>
+</div>
+
+<!-- 32 · TRÜMMELBACH -->
+<div class="page">
+  <div class="mosaic">
+    <div class="ph" data-bg="wm:Trummelbach_Falls,_Corkscrew.jpg|900"></div>
+    <div class="ph" data-bg="wm:Lauterbrunnen_Staubbach.jpg|500"></div>
+    <div class="ph" data-bg="wm:Dem_Tageslicht_entgegen_-_im_Inneren_der_Trümmelbachfälle_(2019).jpg|500"></div>
+  </div>
+  <div class="stamp green" style="top:250px;right:30px"><small>Adventure</small><b>#8</b><i>~2 hrs</i></div>
+  <div class="content" style="top:316px">
+    <div class="kicker">Excursion <span class="opt">Option</span></div>
+    <h2>Trümmelbach &amp; Staubbach Falls</h2>
+    <div class="script">Waterfalls... inside a mountain?! 💦</div>
+    <p><b>Trümmelbach Falls</b> are ten glacier-fed waterfalls thundering <i>inside</i> the mountain. A tunnel elevator takes you up, then lit pathways wind through the roaring, corkscrewing water. It drains the glaciers of the Eiger, Mönch, and Jungfrau! Nearby, <b>Staubbach Falls</b> drops almost 1,000 ft right next to Lauterbrunnen village.</p>
+    <div class="info"><div><b>Season</b>Peak flow in June 🌊</div><div><b>Bring</b>A rain jacket</div><div class="meter" style="margin:0">Splash zone 💦💦💦</div></div>
+    <div class="tip"><b>Easy add-on:</b> Combine with the e-bike ride (p.28) or a stroll through Lauterbrunnen village.</div>
+  </div>
+</div>
+
+<!-- 33 · CELEBRATION DINNER -->
+<div class="page">
+  <div class="ph hero" data-bg="https://hotel-fiescherblick.ch/wp-content/uploads/2026-06-01-fiescherblick-essen-romystreit-1624x1084.jpg"></div>
+  <div class="stamp gold" style="top:22px;right:24px"><small>Tue</small><b>22</b><i>6:30 PM</i></div>
+  <div class="pol" style="left:330px;top:172px;width:150px;height:175px;transform:rotate(5deg)"><div class="tape"></div><div class="ph" data-bg="https://hotel-fiescherblick.ch/wp-content/uploads/08-03-2026-fiescherblick-essen-romystreit-1-812x1015.jpg"></div><div class="cap">fancy!</div></div>
+  <div class="content" style="top:282px;right:200px">
+    <div class="kicker">⭐ The big night</div>
+    <h2>Celebration Dinner</h2>
+    <div class="script">A toast to the retiree! 🥂</div>
+  </div>
+  <div class="content" style="top:396px">
+    <p>The grand finale: dinner at <b>Restaurant Fiescherblick</b> in Grindelwald, a <b>Michelin-starred</b> restaurant named for its view of the Fiescher Glacier. Think beautifully plated seasonal Swiss cooking, local wines, and a lot of "oohs." Raise a glass to the guest of honor: <span class="hl">Mom, officially retired!</span></p>
+    <div class="info"><div><b>Where</b>Grindelwald</div><div><b>Status</b>✅ Booked</div><div><b>Dress</b>Pack the good outfit 👗</div></div>
+    <div class="tip"><b>Toast ideas:</b> "To no more Monday mornings!" · "To the next chapter!" · "To Mom, who earned all of this!"</div>
+  </div>
+  <div class="pol" style="left:40px;top:606px;width:96px;height:96px;transform:rotate(-6deg);padding-bottom:8px"><div class="ph" data-bg="https://hotel-fiescherblick.ch/wp-content/uploads/web-13-2025-fiescherblick-restaurant-romystreit.jpg"></div></div>
+</div>
+
+<!-- 34 · MOUNTAIN TRAINS -->
+<div class="page">
+  <div class="mosaic">
+    <div class="ph" data-bg="wm:Wengernalpbahn_train_at_Grund.JPG|900"></div>
+    <div class="ph" data-bg="wm:Kleine_Scheidegg_Station.jpg|500"></div>
+    <div class="ph" data-bg="wm:WengenBahnhof.JPG|500"></div>
+  </div>
+  <div class="stamp" style="top:250px;right:30px"><small>Wed</small><b>23</b><i>2:00 PM</i></div>
+  <div class="content" style="top:316px">
+    <div class="kicker">Getting around</div>
+    <h2>All Aboard the Mountain Trains</h2>
+    <div class="script">Swiss trains: famously on time ⏱️</div>
+    <p>In the Jungfrau Region, the trains <i>are</i> the roads. Little cogwheel railways climb from Lauterbrunnen up to Wengen and on to Kleine Scheidegg, right at the foot of the Eiger's North Face. A mountain rail pass covers lots of the trains and cable cars, so you can hop on and off.</p>
+    <div class="info"><div><b>Wed morning</b>One last mountain view</div><div><b>2:00 PM</b>Train to Zürich</div><div><b>Ride</b>~3 hours</div></div>
+    <div class="tip"><b>Don't miss:</b> a drink on the sunny terrace at <b>Kleine Scheidegg</b>, with the Eiger, Mönch, and Jungfrau right in front of you.</div>
+  </div>
+</div>
+
+<!-- 35 · ZÜRICH OPENER -->
+<div class="page opener nonum" data-bgstage="wm:Altstadt_Zürich_2015.jpg|1200">
+  <div class="ph" data-bg="wm:Altstadt_Zürich_2015.jpg|1200"></div><div class="shade"></div>
+  <div class="flag">🇨🇭</div>
+  <div class="txt"><div class="chap">Chapter Four</div><h1>Zürich</h1><div class="sub">One last Swiss night</div><div class="when">June 23 – 24 · Zürich, Switzerland</div></div>
+</div>
+
+<!-- 36 · ABOUT ZÜRICH -->
+<div class="page">
+  <div class="content" style="top:38px">
+    <div class="kicker">About the region</div>
+    <h2>Welcome to Zürich</h2>
+    <p>Switzerland's largest city sits at the top of a long, sparkling lake, with the Alps on the horizon on clear days. The River Limmat runs through the medieval <b>Old Town</b>, lined with guild houses, church spires, and little lanes full of cafés and chocolate shops.</p>
+    <p>Our hotel is on the <b>Bahnhofstrasse</b>, one of the most famous shopping streets in the world. Window shopping is encouraged!</p>
+  </div>
+  <div class="pol" style="left:28px;top:318px;width:148px;height:160px;transform:rotate(-4deg)"><div class="tape"></div><div class="ph" data-bg="wm:ZH_Grossmuenster_Limmat.JPG|500"></div><div class="cap">Grossmünster</div></div>
+  <div class="pol" style="left:186px;top:306px;width:148px;height:160px;transform:rotate(3deg)"><div class="tape"></div><div class="ph" data-bg="wm:Zürich_Switzerland-Münsterbrücke-and-Fraumünster-01_(cropped).jpg|500"></div><div class="cap">Fraumünster</div></div>
+  <div class="pol" style="left:344px;top:320px;width:148px;height:160px;transform:rotate(-3deg)"><div class="tape"></div><div class="ph" data-bg="wm:Lake_Zürich_from_Grossmünster.jpg|500"></div><div class="cap">Lake Zürich</div></div>
+  <div class="facts" style="top:508px">
+    <h3>🤓 Did you know?</h3>
+    <ul>
+      <li>The Fraumünster church has stunning stained-glass windows by Marc Chagall.</li>
+      <li>Legend says Charlemagne founded the twin-towered Grossmünster.</li>
+      <li>There are more than 1,200 public drinking fountains, and you can drink from all of them! 💧</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 37 · HOTEL ST. GOTTHARD -->
+<div class="page hotel">
+  <div class="ph big" data-bg="https://www.hotelstgotthard.ch/assets/Hotel-St-Gotthard/Zimmer/Junior-Suite/Room_108_StGotthard-29_3840px__FocusFillWyIwLjAwIiwiMC4wMCIsMTM4MCw2MTJd.jpg"></div>
+  <div class="badge">🏨 Our Hotel · Zürich</div>
+  <div class="row">
+    <div class="ph" data-bg="wm:Bahnhofstrasse-2019.jpg|500"></div>
+    <div class="ph" data-bg="https://www.hotelstgotthard.ch/assets/Hotel-St-Gotthard/Restaurants/Bild-Hummer-kleiner__FocusFillWyIwLjAwIiwiMC4wMCIsMTM4MCw2MTJd.JPG"></div>
+    <div class="ph" data-bg="https://www.hotelstgotthard.ch/assets/Hotel-St-Gotthard/Geschichte/Geschichte-Hotel-St__FocusFillWyIwLjAxIiwiMC41MiIsMTM4MCw2MTJd.-Gotthard-um-1920.jpg"></div>
+  </div>
+  <div class="content" style="top:402px">
+    <h2>Hotel St. Gotthard</h2>
+    <div class="script">A Zürich classic for over a century</div>
+    <span class="nights">Jun 23 – 24 · 1 night</span>
+    <p>A grand old hotel right on the famous Bahnhofstrasse, a short walk from the main train station (handy for the airport in the morning!) and from the Old Town, the river, and the lake.</p>
+    <div class="perks"><span>🛍️ On Bahnhofstrasse</span><span>🚉 Near the station</span><span>🦞 Classic restaurant</span></div>
+    <p style="font-size:12px;margin-top:10px">📍 Bahnhofstrasse 87, Zürich · <a href="https://www.hotelstgotthard.ch/" target="_blank" rel="noopener">hotel website</a></p>
+  </div>
+</div>
+
+<!-- 38 · ZÜRICH EVENING -->
+<div class="page">
+  <div class="ph hero" data-bg="wm:Zürich_-_Niederdorf_-_Stüssihofstatt_-_zur_Schnidern_IMG_1375.jpg|1000"></div>
+  <div class="stamp blue" style="top:22px;left:24px;transform:rotate(-8deg)"><small>Wed</small><b>23</b><i>Evening</i></div>
+  <div class="pol" style="left:330px;top:180px;width:150px;height:165px;transform:rotate(5deg)"><div class="tape"></div><div class="ph" data-bg="wm:Läderach.jpg|500"></div><div class="cap">chocolate haul</div></div>
+  <div class="content" style="top:282px;right:200px">
+    <div class="kicker">Activity · Zürich</div>
+    <h2>A Last Swiss Evening</h2>
+    <div class="script">Old Town wander &amp; a chocolate run</div>
+  </div>
+  <div class="content" style="top:396px">
+    <p>Stroll the cobbled lanes of the <b>Niederdorf</b>, cross the river to the <b>Lindenhof</b> (a leafy hilltop park with the best sunset view over the rooftops), and duck into a <b>Sprüngli</b> for their famous <i>Luxemburgerli</i>, tiny melt-in-your-mouth macarons. Then one last cheese-filled Swiss dinner.</p>
+    <div class="info"><div><b>Sunset</b>Lindenhof 🌅</div><div><b>Treat</b>Luxemburgerli 🍬</div><div><b>Souvenir</b>Chocolate 🍫</div></div>
+    <div class="tip"><b>Packing hack:</b> Leave room in the carry-on for chocolate. You'll thank us at the next family gathering.</div>
+  </div>
+</div>
+
+<!-- 39 · FLYING HOME -->
+<div class="page sky">
+  <div class="cloud" style="width:110px;height:28px;left:360px;top:70px"></div>
+  <div class="cloud" style="width:80px;height:20px;left:60px;top:120px"></div>
+  <div class="content" style="top:44px;text-align:center">
+    <div class="kicker">Thursday, June 24</div>
+    <h2 style="font-size:38px">Homeward Bound 🏡</h2>
+    <div class="script">Suitcase heavier, heart fuller</div>
+  </div>
+  <div class="pass" style="top:178px">
+    <div class="main"><span class="air lh">Lufthansa</span>
+      <div class="route"><b>ZRH</b><div class="pl"><span>✈</span></div><b>FRA</b></div>
+      <div class="city"><span>Zürich</span><span>Frankfurt</span></div>
+      <div class="det"><div><i>Flight</i>LH 1183</div><div><i>Departs</i>9:25 AM</div><div><i>Arrives</i>10:30 AM</div></div>
+    </div>
+    <div class="stub"><div class="seat">PASSENGER</div><b>Mom</b><div class="seat">STATUS</div><b style="font-size:13px">Relaxed ✨</b></div>
+  </div>
+  <div style="position:absolute;top:316px;left:0;right:0;text-align:center;font-family:'Caveat';font-size:20px;color:#5d6b70">🥨 ~3 hr layover: one last pretzel in Frankfurt</div>
+  <div class="pass" style="top:350px">
+    <div class="main"><span class="air lh">Lufthansa</span>
+      <div class="route"><b>FRA</b><div class="pl"><span>✈</span></div><b>BOS</b></div>
+      <div class="city"><span>Frankfurt</span><span>Boston</span></div>
+      <div class="det"><div><i>Flight</i>LH 422</div><div><i>Departs</i>1:30 PM</div><div><i>Arrives</i>3:40 PM</div></div>
+    </div>
+    <div class="stub"><div class="seat">DESTINATION</div><b style="font-size:16px">Home Sweet Home</b><div class="barcode"></div></div>
+  </div>
+  <div class="pol" style="left:70px;top:520px;width:170px;height:160px;transform:rotate(-4deg)"><div class="tape"></div><div class="ph" data-bg="wm:Pfannenstiel_-_Zürichsee_-_Sihltal_-_Albis_Baldern_IMG_5316.jpg|500"></div><div class="cap">auf Wiedersehen!</div></div>
+  <div class="pol" style="left:280px;top:515px;width:170px;height:160px;transform:rotate(4deg)"><div class="tape"></div><div class="ph" data-bg="wm:Eiger,_Mönch_and_Jungfrau.jpg|500"></div><div class="cap">we'll be back</div></div>
+</div>
+
+<!-- 40 · PACKING -->
+<div class="page">
+  <div class="content pack" style="top:40px">
+    <div class="kicker">Don't forget!</div>
+    <h2>Mom's Packing List 🧳</h2>
+    <div class="script" style="margin-bottom:8px">Tap to check things off (it saves!)</div>
+    <label><input type="checkbox" data-p="1"><span>Passport (valid 6+ months past the trip)</span></label>
+    <label><input type="checkbox" data-p="2"><span>Swimsuit for the sky pool &amp; Villa Honegg</span></label>
+    <label><input type="checkbox" data-p="3"><span>Warm fleece/jacket for the Jungfraujoch ❄️</span></label>
+    <label><input type="checkbox" data-p="4"><span>Comfy walking shoes (cobblestones!)</span></label>
+    <label><input type="checkbox" data-p="5"><span>Something fancy for the celebration dinner 👗</span></label>
+    <label><input type="checkbox" data-p="6"><span>Plug adapters (Italy: Type L · Swiss: Type J)</span></label>
+    <label><input type="checkbox" data-p="7"><span>Sunglasses, sun hat &amp; sunscreen</span></label>
+    <label><input type="checkbox" data-p="8"><span>Light rain jacket (mountain weather!)</span></label>
+    <label><input type="checkbox" data-p="9"><span>Motion-sickness tabs for boats &amp; gondolas</span></label>
+    <label><input type="checkbox" data-p="10"><span>A small day bag for excursions</span></label>
+    <label><input type="checkbox" data-p="11"><span>Extra suitcase space for chocolate 🍫</span></label>
+  </div>
+  <div class="pol" style="left:330px;top:42px;width:150px;height:140px;transform:rotate(6deg)"><div class="tape"></div><div class="ph" data-bg="wm:Jungfraujoch_090425.jpg|400"></div><div class="cap">layers!</div></div>
+</div>
+
+<!-- 41 · PHRASEBOOK -->
+<div class="page">
+  <div class="content" style="top:40px">
+    <div class="kicker">Speak like a local</div>
+    <h2>Mom's Phrasebook 🗣️</h2>
+    <div style="font:700 10px 'Poppins';letter-spacing:.2em;color:var(--leaf);margin-top:12px">🇮🇹 ITALIAN</div>
+    <div class="phrase"><span>Hello / Goodbye</span><b>Ciao!</b></div>
+    <div class="phrase"><span>Thank you (very much)</span><b>Grazie (mille)</b></div>
+    <div class="phrase"><span>Cheers!</span><b>Cin cin!</b></div>
+    <div class="phrase"><span>Another spritz, please</span><b>Un altro spritz, per favore</b></div>
+    <div class="phrase"><span>It's delicious!</span><b>È buonissimo!</b></div>
+    <div style="font:700 10px 'Poppins';letter-spacing:.2em;color:var(--terra);margin-top:14px">🇨🇭 SWISS GERMAN</div>
+    <div class="phrase"><span>Hello</span><b>Grüezi!</b></div>
+    <div class="phrase"><span>Thank you very much</span><b>Merci vielmal</b></div>
+    <div class="phrase"><span>Cheers! (make eye contact!)</span><b>Proscht!</b></div>
+    <div class="phrase"><span>Goodbye</span><b>Uf Widerluege</b></div>
+    <div class="phrase"><span>I'm retired!</span><b>Ich bin pensioniert! 🎉</b></div>
+  </div>
+  <div class="facts" style="top:572px">
+    <h3>Handy to know 💡</h3>
+    <ul>
+      <li>Italy uses the <b>euro (€)</b> and Switzerland uses the <b>Swiss franc (CHF)</b>. Cards work almost everywhere.</li>
+      <li>Swiss tap water is excellent, so fill up a bottle at any fountain.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 42 · HAPPY RETIREMENT + MEMORIES -->
+<div class="page">
+  <div class="content" style="top:40px;text-align:center">
+    <div style="font-size:34px">🎉🥂🎉</div>
+    <div class="retire" style="margin-top:6px">Happy<br>Retirement, Mom!</div>
+    <div class="script" style="margin-top:8px">The workday is over. The adventure is just beginning.</div>
+  </div>
+  <div class="pol" style="left:52px;top:248px;width:130px;height:130px;transform:rotate(-6deg)"><div class="ph" data-bg="wm:Villa_Balbianello_on_Como_Lake_8.jpg|400"></div><div class="cap">Como</div></div>
+  <div class="pol" style="left:195px;top:238px;width:130px;height:130px;transform:rotate(2deg)"><div class="ph" data-bg="wm:Vierwaldstaettersee.jpg|400"></div><div class="cap">Lucerne</div></div>
+  <div class="pol" style="left:338px;top:250px;width:130px;height:130px;transform:rotate(6deg)"><div class="ph" data-bg="wm:Jungfrau_seen_from_gimmelwald.JPG|400"></div><div class="cap">the Alps</div></div>
+  <div class="content" style="top:410px">
+    <div class="kicker">Travel journal ✍️</div>
+    <h3 style="margin:4px 0 8px">My favorite moments were...</h3>
+    <div class="lines" contenteditable="true" data-ph="Tap here to write (saves on this device)..." id="journal"></div>
+  </div>
+</div>
+
+<!-- 43 · BACK COVER -->
+<div class="page cover backc nonum">
+  <div class="frame"></div>
+  <div style="position:absolute;top:150px;left:34px;right:44px;text-align:center">
+    <div style="font-size:30px;letter-spacing:.3em">🇮🇹 ✦ 🇨🇭</div>
+    <div class="goldtxt" style="font-family:'Playfair Display';font-style:italic;font-weight:700;font-size:36px;line-height:1.15;margin-top:30px">"The end of the workday.<br>The beginning of<br>everything else."</div>
+    <div style="width:120px;margin:34px auto;border-top:1.5px solid var(--gold)"></div>
+    <div style="font-family:'Caveat';font-size:32px;color:#f1dca6">Happy Retirement, Mom ❤️</div>
+    <div style="font:600 11px 'Poppins';letter-spacing:.34em;margin-top:14px;color:#d9b66b">JUNE 2027</div>
+    <div style="margin-top:60px;font:500 10px 'Poppins';letter-spacing:.12em;color:rgba(217,182,107,.6);line-height:1.8">PHOTOS: WIKIMEDIA COMMONS CONTRIBUTORS · HOTEL DU LAC MENAGGIO<br>WALDSTÄTTERHOF · BEAUMIER GRAND HOTEL BELVEDERE · HOTEL ST. GOTTHARD<br>VILLA HONEGG · HOTEL FIESCHERBLICK · LAKE COMO BY BOAT · SBB<br><a href="classic.html" style="color:#d9b66b">prefer scrolling? classic version →</a></div>
+  </div>
+  <div class="corner" style="top:34px;left:34px">❦</div><div class="corner" style="top:34px;right:44px">❦</div>
+  <div class="corner" style="bottom:34px;left:34px">❦</div><div class="corner" style="bottom:34px;right:44px">❦</div>
+</div>
+
+</div><!-- /src -->
 
 <script>
-  // Countdown (departure Jun 15 2027 6:00 PM Eastern)
-  const target = new Date('2027-06-15T18:00:00-04:00').getTime();
-  const pad = n => String(n).padStart(2,'0');
-  function tick(){
-    let diff = target - Date.now();
-    if (diff <= 0){
-      document.getElementById('countdown').style.display='none';
-      document.getElementById('cd-msg').textContent = "We're on vacation! 🎉";
-      return;
+(function(){
+  const PW = 520, PH = 720, BAR = 84;
+  const pages = Array.from(document.querySelectorAll('#src > .page'));
+  const total = pages.length;
+  const book = document.getElementById('book');
+  const scaler = document.getElementById('scaler');
+  const ind = document.getElementById('ind');
+  const prog = document.getElementById('prog');
+  const hint = document.getElementById('hint');
+  const bgphoto = document.getElementById('bgphoto');
+  let single = null, sheets = [], N = 0, cur = 0, zc = 0, opened = false;
+  let muted = localStorage.getItem('mra-muted') === '1';
+
+  const resolve = s => {
+    if (s.startsWith('wm:')) {
+      const [name, w] = s.slice(3).split('|');
+      return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(name) + '?width=' + (w || 1000);
     }
-    const d=Math.floor(diff/864e5), h=Math.floor(diff%864e5/36e5), m=Math.floor(diff%36e5/6e4), s=Math.floor(diff%6e4/1e3);
-    document.getElementById('cd-d').textContent=d;
-    document.getElementById('cd-h').textContent=pad(h);
-    document.getElementById('cd-m').textContent=pad(m);
-    document.getElementById('cd-s').textContent=pad(s);
+    return s;
+  };
+
+  // decorate pages: page numbers + corner curl
+  pages.forEach((p, i) => {
+    if (!p.classList.contains('nonum')) { const n = document.createElement('div'); n.className = 'pno'; n.textContent = i; p.appendChild(n); }
+    const c = document.createElement('div'); c.className = 'curl'; p.appendChild(c);
+  });
+
+  const maxState = () => single ? N - 1 : N;
+  const visiblePage = () => single ? cur : (cur === 0 ? 0 : Math.min(2 * cur - 1, total - 1));
+  const stateFor = p => single ? p : Math.ceil(p / 2);
+
+  function decideSingle() {
+    const vw = innerWidth, vh = innerHeight - BAR;
+    const s2 = Math.min((vw - 40) / (2 * PW), (vh - 20) / PH);
+    const s1 = Math.min((vw - 16) / PW, (vh - 20) / PH);
+    return s2 < 0.58 * s1;
   }
-  tick(); setInterval(tick,1000);
 
-  // Reveal on scroll
-  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} }), {threshold:.15});
-  document.querySelectorAll('.day').forEach(el => io.observe(el));
+  function fit() {
+    const vw = innerWidth, vh = innerHeight - BAR;
+    const w = single ? PW : 2 * PW;
+    let s = Math.min((vw - (single ? 16 : 40)) / w, (vh - 20) / PH);
+    s = Math.min(s, 1.4);
+    scaler.style.transform = `translate(-50%,-50%) scale(${s})`;
+  }
 
-  // Adventure filters
-  document.querySelectorAll('.adv-tabs button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.adv-tabs button').forEach(x => x.classList.remove('on'));
-    b.classList.add('on');
-    const f = b.dataset.f;
-    document.querySelectorAll('.adv').forEach(a => a.classList.toggle('hide', f!=='all' && a.dataset.c!==f));
-  }));
+  function build(force) {
+    const want = decideSingle();
+    if (!force && want === single) { fit(); return; }
+    const keep = single === null ? pageFromHash() : visiblePage();
+    single = want;
+    book.className = single ? 'single' : 'double';
+    scaler.style.width = (single ? PW : 2 * PW) + 'px';
+    book.innerHTML = ''; sheets = [];
+    const per = single ? 1 : 2;
+    N = Math.ceil(total / per);
+    for (let i = 0; i < N; i++) {
+      const s = document.createElement('div'); s.className = 'sheet';
+      const f = document.createElement('div'); f.className = 'face front';
+      const b = document.createElement('div'); b.className = 'face back';
+      const pf = pages[i * per];
+      pf.classList.remove('pg-left'); pf.classList.add('pg-right'); f.appendChild(pf);
+      const pb = single ? null : pages[i * per + 1];
+      if (pb) { pb.classList.remove('pg-right'); pb.classList.add('pg-left'); b.appendChild(pb); }
+      else { const bl = document.createElement('div'); bl.className = 'page blank'; b.appendChild(bl); }
+      s.appendChild(f); s.appendChild(b); book.appendChild(s); sheets.push(s);
+    }
+    cur = Math.min(stateFor(keep || 0), maxState());
+    if (cur > 0) opened = true;
+    book.classList.add('noanim');
+    layout(); fit();
+    void book.offsetWidth;
+    requestAnimationFrame(() => requestAnimationFrame(() => book.classList.remove('noanim')));
+    update(true);
+  }
 
-  // Favorites (saved locally)
-  const KEY='europe2027-favs';
-  let favs = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
-  function renderFavs(){
-    const names=[];
-    document.querySelectorAll('.heart').forEach(h => {
-      const on = favs.has(h.dataset.id);
-      h.classList.toggle('on', on); h.textContent = on ? '♥' : '♡';
-      if(on) names.push(h.parentElement.querySelector('h3').textContent);
+  function layout() {
+    sheets.forEach((s, i) => {
+      const f = i < cur;
+      s.classList.toggle('flipped', f);
+      if (!s._anim) s.style.zIndex = f ? i + 1 : N - i;
     });
-    document.getElementById('wish').textContent = names.length
-      ? `Our wish list (${names.length}): ${names.join(' · ')} ✨`
-      : 'No favorites yet. Start tapping those hearts! 💘';
+    let shift = 0;
+    if (!single) { if (cur === 0) shift = -PW / 2; else if (cur === N) shift = PW / 2; }
+    book.style.transform = `translateX(${shift}px)`;
   }
-  document.querySelectorAll('.heart').forEach(h => h.addEventListener('click', () => {
-    favs.has(h.dataset.id) ? favs.delete(h.dataset.id) : favs.add(h.dataset.id);
-    localStorage.setItem(KEY, JSON.stringify([...favs])); renderFavs();
-  }));
-  renderFavs();
 
-  // Packing checklist (saved locally)
-  const PK='europe2027-pack';
-  let packed = JSON.parse(localStorage.getItem(PK) || '{}');
+  function flip(dir) {
+    const nxt = cur + dir;
+    if (nxt < 0 || nxt > maxState()) return false;
+    const idx = dir > 0 ? cur : cur - 1;
+    const s = sheets[idx];
+    clearTimeout(s._t); s._anim = true; s.style.zIndex = N + 10 + (++zc);
+    cur = nxt; layout();
+    s._t = setTimeout(() => { s._anim = false; s.style.zIndex = idx < cur ? idx + 1 : N - idx; }, 1000);
+    return true;
+  }
+
+  function next() { if (flip(1)) { whoosh(); afterMove(); } }
+  function prev() { if (flip(-1)) { whoosh(); afterMove(); } }
+  function afterMove() {
+    update();
+    if (!opened && cur > 0) { opened = true; setTimeout(confetti, 350); }
+  }
+
+  let jumping = false;
+  function goTo(p) {
+    const t = Math.min(stateFor(p), maxState());
+    if (t === cur || jumping) return;
+    jumping = true; whoosh();
+    (function step() {
+      if (cur === t) { jumping = false; afterMove(); return; }
+      flip(cur < t ? 1 : -1);
+      lazy();
+      setTimeout(step, 90);
+    })();
+  }
+
+  function update(initial) {
+    const vp = visiblePage();
+    let label;
+    if (single) label = vp === 0 ? 'Cover' : vp === total - 1 ? 'Back cover' : `Page ${vp} of ${total - 2}`;
+    else label = cur === 0 ? 'Cover' : cur === N ? 'Back cover' : `Pages ${2 * cur - 1}–${Math.min(2 * cur, total - 2)} of ${total - 2}`;
+    ind.textContent = label;
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').disabled = cur === maxState();
+    prog.style.width = (100 * cur / maxState()) + '%';
+    hint.style.opacity = cur === 0 ? 1 : 0;
+    history.replaceState(null, '', vp ? '#page-' + vp : location.pathname + location.search);
+    lazy();
+    // ambient background follows the chapter
+    for (let p = Math.min(single ? vp : 2 * cur, total - 1); p >= 0; p--) {
+      const b = pages[p].dataset.bgstage;
+      if (b) { const u = `url("${resolve(b)}")`; if (bgphoto.style.backgroundImage !== u) bgphoto.style.backgroundImage = u; break; }
+    }
+  }
+
+  function loadPage(p) {
+    if (p < 0 || p >= total) return;
+    pages[p].querySelectorAll('[data-bg]').forEach(el => {
+      el.style.backgroundImage = `url("${resolve(el.dataset.bg)}")`;
+      el.removeAttribute('data-bg');
+    });
+  }
+  function lazy() { const vp = visiblePage(); for (let p = vp - 3; p <= vp + 6; p++) loadPage(p); }
+  // after a moment, quietly preload the rest so jumping around is smooth
+  setTimeout(() => { let p = 0; (function tick() { if (p >= total) return; loadPage(p++); setTimeout(tick, 250); })(); }, 3000);
+
+  function pageFromHash() {
+    const m = location.hash.match(/page-(\d+)/);
+    return m ? Math.min(parseInt(m[1], 10), total - 1) : 0;
+  }
+
+  // ---------- input ----------
+  book.addEventListener('click', e => {
+    const g = e.target.closest('[data-goto]');
+    if (g) { goTo(parseInt(g.dataset.goto, 10)); return; }
+    if (e.target.closest('a,button,input,label,[contenteditable]')) return;
+    const r = book.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    if (single) { x < 0.33 ? prev() : next(); return; }
+    if (cur === 0) { next(); return; }
+    if (cur === N) { prev(); return; }
+    x < 0.5 ? prev() : next();
+  });
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.getElementById('tocbtn').onclick = () => goTo(3);
+  const snd = document.getElementById('snd');
+  const paintSnd = () => snd.textContent = muted ? '🔇' : '🔊';
+  paintSnd();
+  snd.onclick = () => { muted = !muted; localStorage.setItem('mra-muted', muted ? '1' : '0'); paintSnd(); };
+  document.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('[contenteditable],input')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End') goTo(total - 1);
+  });
+  let tx = null, ty = null;
+  document.getElementById('stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  document.getElementById('stage').addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { dx < 0 ? next() : prev(); }
+    tx = null;
+  }, { passive: true });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => build(false), 120); });
+
+  // ---------- page-turn sound ----------
+  let actx;
+  function whoosh() {
+    if (muted) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const len = Math.floor(actx.sampleRate * 0.38);
+      const buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) { const t = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.2) * Math.min(1, t * 9); }
+      const src = actx.createBufferSource(); src.buffer = buf;
+      const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 0.7;
+      const g = actx.createGain(); g.gain.value = 0.22;
+      src.connect(f); f.connect(g); g.connect(actx.destination); src.start();
+    } catch (_) {}
+  }
+
+  // ---------- confetti ----------
+  function confetti() {
+    const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
+    cv.width = innerWidth; cv.height = innerHeight;
+    const cols = ['#d9b66b', '#c8553d', '#1f6f8b', '#4f7f63', '#e8a33d', '#ffffff', '#d52b1e'];
+    const ps = Array.from({ length: 170 }, () => ({
+      x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .45,
+      vx: (Math.random() - .5) * 16, vy: -Math.random() * 15 - 4, r: Math.random() * 6 + 4,
+      c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6, va: (Math.random() - .5) * .3
+    }));
+    let f = 0;
+    (function draw() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      ps.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore(); });
+      if (++f < 200) requestAnimationFrame(draw); else cx.clearRect(0, 0, cv.width, cv.height);
+    })();
+  }
+
+  // ---------- countdown ----------
+  const target = new Date('2027-06-15T18:00:00-04:00').getTime();
+  function tick() {
+    const diff = target - Date.now();
+    const box = document.getElementById('cdbox');
+    if (diff <= 0) { box.innerHTML = '<div style="width:auto;padding:8px 16px"><b style="font-size:20px">Bon voyage! ✈️</b></div>'; return; }
+    const pad = n => String(n).padStart(2, '0');
+    document.getElementById('cd-d').textContent = Math.floor(diff / 864e5);
+    document.getElementById('cd-h').textContent = pad(Math.floor(diff % 864e5 / 36e5));
+    document.getElementById('cd-m').textContent = pad(Math.floor(diff % 36e5 / 6e4));
+    document.getElementById('cd-s').textContent = pad(Math.floor(diff % 6e4 / 1e3));
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---------- saved bits (local to this device) ----------
+  const PK = 'mra-pack'; const packed = JSON.parse(localStorage.getItem(PK) || '{}');
   document.querySelectorAll('.pack input').forEach(c => {
     c.checked = !!packed[c.dataset.p];
-    c.addEventListener('change', () => { packed[c.dataset.p]=c.checked; localStorage.setItem(PK, JSON.stringify(packed)); });
+    c.addEventListener('change', () => { packed[c.dataset.p] = c.checked; localStorage.setItem(PK, JSON.stringify(packed)); });
   });
+  const j = document.getElementById('journal');
+  j.textContent = localStorage.getItem('mra-journal') || '';
+  j.addEventListener('input', () => localStorage.setItem('mra-journal', j.innerText));
+
+  build(true);
+})();
 </script>
 </body>
 </html>
