@@ -28,9 +28,15 @@ html,body{height:100%;overflow:hidden;background:#15232b;font-family:'Lora',Geor
 .single .sheet{left:0;width:100%}
 .sheet.flipped{transform:rotateY(-180deg)}
 .single .sheet.flipped{opacity:0;transition:transform .95s cubic-bezier(.645,.045,.355,1),opacity .25s .7s}
-.noanim,.noanim .sheet{transition:none!important}
+.noanim,.noanim .sheet,.noanim .face{transition:none!important}
 
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper)}
+/* Which side of a sheet shows is toggled with `visibility` exactly halfway through the turn,
+   instead of relying on backface-visibility (buggy in Safari/iOS when pages contain rotated photos). */
+.face{position:absolute;inset:0;overflow:hidden;background:var(--paper);transition:visibility 0s linear .47s}
+.front{visibility:visible}
+.back{visibility:hidden}
+.sheet.flipped .front{visibility:hidden}
+.sheet.flipped .back{visibility:visible}
 .front{border-radius:0 5px 5px 0;box-shadow:1px 0 0 #e9e0cc,2px 0 0 #d9ceb6,3px 0 0 #ece4d2,4px 0 0 #d4c8ae,5px 0 0 #e7dec9,10px 12px 30px rgba(0,0,0,.45)}
 .back{transform:rotateY(180deg);border-radius:5px 0 0 5px;box-shadow:-1px 0 0 #e9e0cc,-2px 0 0 #d9ceb6,-3px 0 0 #ece4d2,-4px 0 0 #d4c8ae,-5px 0 0 #e7dec9,-10px 12px 30px rgba(0,0,0,.45)}
 
@@ -317,9 +323,9 @@ a{color:var(--lake);font-weight:600}
     <path d="M0 470 C 120 520, 230 500, 318 448" stroke="#c8553d" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
     <path d="M325 68 C 380 30, 450 20, 520 10" stroke="#c8553d" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
     <text x="8" y="515" font-family="Caveat" font-size="20" fill="#c8553d">✈ from Hartford</text>
-    <text x="420" y="46" font-family="Caveat" font-size="20" fill="#c8553d">to Boston ✈</text>
+    <text x="512" y="142" text-anchor="end" font-family="Caveat" font-size="20" fill="#c8553d">to Boston ✈</text>
     <text x="268" y="315" font-family="Caveat" font-size="19" fill="#1f6f8b" transform="rotate(-62 268 315)">Panorama Express 🚂</text>
-    <text x="118" y="222" font-family="Caveat" font-size="17" fill="#1f6f8b">mountain trains</text>
+    <text x="172" y="208" font-family="Caveat" font-size="17" fill="#1f6f8b">mountain trains</text>
     <text x="250" y="232" font-family="Caveat" font-size="17" fill="#1f6f8b">to Zürich</text>
   </svg>
   <div class="pol" style="left:282px;top:548px;width:116px;height:128px;transform:rotate(-4deg)"><div class="ph" data-bg="wm:Menaggio_Lago_di_Como.jpg|400"></div><div class="cap">Menaggio</div></div>
