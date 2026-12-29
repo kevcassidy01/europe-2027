@@ -68,6 +68,10 @@ h3{font-family:'Playfair Display',serif;font-weight:700;font-size:19px;line-heig
 .script{font-family:'Caveat',cursive;font-size:23px;color:var(--lake);line-height:1.1}
 p{font-size:13.2px;line-height:1.55;margin-top:8px}
 .content{position:absolute;left:34px;right:34px}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.phone .nophone{display:none}
+.phone .como-about .pol{width:122px!important;height:134px!important;top:330px!important}
+.phone .como-about .pol:nth-of-type(2){left:44px!important}.phone .como-about .pol:nth-of-type(3){left:190px!important}.phone .como-about .pol:nth-of-type(4){left:336px!important}
 .pol{position:absolute;background:#fff;padding:8px 8px 32px;box-shadow:0 10px 22px rgba(0,0,0,.28);z-index:5}
 .pol .ph{position:relative;width:100%;height:100%}
 .pol .cap{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-family:'Caveat',cursive;font-size:19px;color:#4a4540}
@@ -462,8 +466,8 @@ a{color:var(--lake);font-weight:600}
 </div>
 
 <!-- 8 · ABOUT LAKE COMO -->
-<div class="page">
-  <div class="content" style="top:38px">
+<div class="page como-about">
+  <div class="content" data-maxb="300" style="top:38px">
     <div class="kicker">About the region</div>
     <h2>Welcome to Lake Como</h2>
     <p>Tucked into the foothills of the Alps, Lake Como is shaped like an upside-down "Y," with pastel villages tumbling down to the water and grand villas lining the shore. Menaggio sits right in the middle of the western shore, so <b>Bellagio</b> ("the Pearl of the Lake") and <b>Varenna</b> are just a short ferry ride away.</p>
@@ -680,7 +684,7 @@ a{color:var(--lake);font-weight:600}
     <div class="info"><div><b>Walk</b>Chapel Bridge 🌉</div><div><b>See</b>Lion Monument 🦁</div><div><b>Eat</b>Fondue 🧀</div></div>
     <div class="tip"><b>Fondue rule:</b> drop your bread in the pot and tradition says you buy the next round. Hold on tight! 😄</div>
   </div>
-  <div class="pol" style="right:40px;top:606px;width:96px;height:96px;transform:rotate(6deg);padding-bottom:8px"><div class="ph" data-bg="wm:Fondue_dish.jpg|300"></div></div>
+  <div class="pol nophone" style="right:40px;top:606px;width:96px;height:96px;transform:rotate(6deg);padding-bottom:8px"><div class="ph" data-bg="wm:Fondue_dish.jpg|300"></div></div>
 </div>
 
 <!-- 20 · VILLA HONEGG SPA -->
@@ -1129,6 +1133,7 @@ a{color:var(--lake);font-weight:600}
   const PW = 520, PH = 720;
   const barH = () => document.getElementById('bar').offsetHeight || 84;
   const PHONE = Math.min(screen.width, screen.height) < 700;
+  if (PHONE) document.documentElement.classList.add('phone');
   const TOUCH = matchMedia('(hover: none)').matches || 'ontouchstart' in window;
   const pages = Array.from(document.querySelectorAll('#src > .page'));
   const total = pages.length;
@@ -1260,7 +1265,7 @@ a{color:var(--lake);font-weight:600}
     prog.style.width = (100 * cur / maxState()) + '%';
     hint.style.opacity = cur === 0 ? 1 : 0;
     history.replaceState(null, '', vp ? '#page-' + vp : location.pathname + location.search);
-    lazy();
+    lazy(); requestAnimationFrame(fitNear);
     // ambient background follows the chapter
     for (let p = Math.min(single ? vp : 2 * cur, total - 1); p >= 0; p--) {
       const b = pages[p].dataset.bgstage;
@@ -1275,6 +1280,17 @@ a{color:var(--lake);font-weight:600}
       el.removeAttribute('data-bg');
     });
   }
+  // safety net: if a page's text runs past the bottom (bigger fonts on some phones), shrink that page's text until it fits
+  function fitText(pg) {
+    if (!pg || !pg.offsetHeight || pg.classList.contains('opener')) return;
+    const limit = pg.offsetHeight - 26;
+    const bottom = () => { let m = 0; pg.querySelectorAll('.content,.facts').forEach(c => { const b = c.offsetTop + c.offsetHeight; m = Math.max(m, c.dataset.maxb ? b - (+c.dataset.maxb) + limit : b); }); return m; };
+    const els = [...pg.querySelectorAll('.content p,.content .tip,.content .info div,.facts li,.content .script,.content h2')];
+    els.forEach(e => { if (e._fs == null) e._fs = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = ''; });
+    for (let k = 0.97; bottom() > limit && k >= 0.76; k -= 0.03) els.forEach(e => { e.style.fontSize = (e._fs * k) + 'px'; });
+  }
+  function fitNear() { const vp = visiblePage(); for (let p = vp - 1; p <= vp + 2; p++) if (p >= 0 && p < total) fitText(pages[p]); }
+  if (document.fonts) document.fonts.ready.then(() => setTimeout(fitNear, 50));
   function lazy() { const vp = visiblePage(); for (let p = vp - 2; p <= vp + (single ? 3 : 5); p++) loadPage(p); }
   // after a moment, quietly preload the rest so jumping around is smooth
   if (!TOUCH) setTimeout(() => { let p = 0; (function tick() { if (p >= total) return; loadPage(p++); setTimeout(tick, 250); })(); }, 3000);
