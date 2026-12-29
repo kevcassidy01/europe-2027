@@ -16,9 +16,11 @@
 html,body{height:100%;overflow:hidden;background:#15232b;font-family:'Lora',Georgia,serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
 
 /* ---------- STAGE ---------- */
-#bgphoto{position:fixed;inset:-60px;background:center/cover no-repeat;filter:blur(22px) brightness(.42) saturate(1.25);transform:scale(1.05);transition:background-image 1.2s}
-#bgveil{position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
-#stage{position:fixed;left:0;right:0;top:0;bottom:84px}
+#bgphoto{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#2f4a52,#0f1c21 75%) center/cover no-repeat}
+@media (min-width:900px) and (hover:hover){#bgphoto{inset:-60px;filter:blur(22px) brightness(.75) saturate(1.2);transform:scale(1.05)}}
+#bgveil{background:rgba(8,16,20,.55)!important}
+#bgveil{position:fixed;inset:0}
+#stage{position:fixed;left:0;right:0;top:0;bottom:var(--bar,84px)}
 #scaler{position:absolute;left:50%;top:50%;width:1040px;height:720px;transform-origin:center center}
 #book{position:relative;width:100%;height:100%;perspective:2800px;transition:transform .85s cubic-bezier(.645,.045,.355,1);cursor:pointer}
 #book.single{perspective:2000px}
@@ -196,7 +198,7 @@ a{color:var(--lake);font-weight:600}
 
 /* ---------- CONTROLS ---------- */
 #bar{position:fixed;left:0;right:0;bottom:0;height:84px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:100;padding:0 12px}
-#bar button{font-family:'Poppins',sans-serif;border:none;cursor:pointer;color:#fff;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);transition:.2s}
+#bar button{font-family:'Poppins',sans-serif;border:none;cursor:pointer;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);transition:.2s}
 #bar button:hover:not(:disabled){background:rgba(255,255,255,.28);transform:translateY(-2px)}
 #bar button:disabled{opacity:.3;cursor:default}
 #prev,#next{width:56px;height:56px;border-radius:50%;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center}
@@ -204,10 +206,11 @@ a{color:var(--lake);font-weight:600}
 .pill{height:40px;border-radius:999px;padding:0 16px;font-size:13px;font-weight:600}
 #ind{color:#fff;font:500 13px 'Poppins',sans-serif;min-width:150px;text-align:center;opacity:.9}
 #prog{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--sun),var(--terra));transition:width .6s;z-index:101}
-#hint{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);color:#ffe2ad;font-family:'Caveat',cursive;font-size:26px;z-index:100;pointer-events:none;animation:bob 1.8s ease-in-out infinite;text-shadow:0 2px 10px rgba(0,0,0,.5);white-space:nowrap;transition:opacity .5s}
+#hint{position:fixed;left:50%;bottom:calc(var(--bar,84px) + 12px);transform:translateX(-50%);color:#ffe2ad;font-family:'Caveat',cursive;font-size:26px;z-index:100;pointer-events:none;animation:bob 1.8s ease-in-out infinite;text-shadow:0 2px 10px rgba(0,0,0,.5);white-space:nowrap;transition:opacity .5s}
 @keyframes bob{50%{transform:translate(-50%,-6px)}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
-@media (max-width:560px){#ind{min-width:0;font-size:11.5px}.pill{padding:0 11px;font-size:12px}#bar{gap:7px}#prev,#next{width:50px;height:50px}#hint{font-size:22px}}
+@media (max-width:640px){:root{--bar:104px}#bar{height:104px;flex-wrap:wrap;align-content:center;gap:6px 8px;padding:0 8px}#ind{order:-1;flex-basis:100%;min-width:0;font-size:12px;line-height:1}.pill{padding:0 12px;font-size:12.5px}#prev,#next{width:48px;height:48px}#hint{font-size:22px}}
+@media (max-width:400px){#bar{gap:6px 5px;padding:0 4px}.pill{padding:0 9px;font-size:11.5px;height:38px}#prev,#next{width:44px;height:44px;font-size:24px}}
 </style>
 </head>
 <body>
@@ -216,6 +219,7 @@ a{color:var(--lake);font-weight:600}
 <div id="hint">Tap the cover to open ✨</div>
 <div id="bar">
   <button id="prev" aria-label="Previous page">‹</button>
+  <button id="homebtn" class="pill" aria-label="Back to cover">⏮ Cover</button>
   <button id="tocbtn" class="pill" aria-label="Contents">☰ Contents</button>
   <div id="ind">Cover</div>
   <button id="snd" class="pill" aria-label="Toggle page sound">🔊</button>
@@ -306,12 +310,12 @@ a{color:var(--lake);font-weight:600}
   <svg viewBox="0 0 520 560" style="position:absolute;left:0;top:150px;width:520px;height:560px" aria-hidden="true">
     <defs><linearGradient id="lk" x1="0" x2="1"><stop offset="0" stop-color="#8fc7da"/><stop offset="1" stop-color="#5ea9c2"/></linearGradient></defs>
     <path d="M20 330 C 120 300, 200 360, 280 330 S 430 300, 505 340" stroke="#c8553d" stroke-width="2" stroke-dasharray="3 6" fill="none" opacity=".6"/>
-    <text x="30" y="318" font-family="Poppins" font-size="10" font-weight="600" fill="#c8553d" letter-spacing="2">SWITZERLAND ▲</text>
-    <text x="30" y="352" font-family="Poppins" font-size="10" font-weight="600" fill="#4f7f63" letter-spacing="2">ITALY ▼</text>
+    <text x="178" y="322" font-family="Poppins" font-size="10" font-weight="600" fill="#c8553d" letter-spacing="2">SWITZERLAND ▲</text>
+    <text x="178" y="362" font-family="Poppins" font-size="10" font-weight="600" fill="#4f7f63" letter-spacing="2">ITALY ▼</text>
     <g fill="#b9ad92" opacity=".55">
       <path d="M150 270 l16 -28 l16 28z"/><path d="M175 272 l20 -36 l20 36z"/><path d="M205 270 l14 -24 l14 24z"/>
       <path d="M300 250 l18 -32 l18 32z"/><path d="M330 254 l14 -24 l14 24z"/><path d="M110 210 l12 -20 l12 20z"/>
-      <path d="M390 200 l16 -28 l16 28z"/><path d="M60 280 l14 -24 l14 24z"/>
+      <path d="M440 262 l16 -28 l16 28z"/><path d="M60 280 l14 -24 l14 24z"/>
     </g>
     <g fill="#fff" opacity=".9"><path d="M175 272 l20 -36 l6 11 l-6 -2 l-6 6 l-4 -4z"/><path d="M300 250 l18 -32 l6 11 l-6 -2 l-6 6 l-4 -4z"/></g>
     <ellipse cx="330" cy="455" rx="18" ry="55" fill="url(#lk)" transform="rotate(12 330 455)"/>
@@ -323,10 +327,10 @@ a{color:var(--lake);font-weight:600}
     <path d="M0 470 C 120 520, 230 500, 318 448" stroke="#c8553d" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
     <path d="M325 68 C 380 30, 450 20, 520 10" stroke="#c8553d" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
     <text x="8" y="515" font-family="Caveat" font-size="20" fill="#c8553d">✈ from Hartford</text>
-    <text x="512" y="142" text-anchor="end" font-family="Caveat" font-size="20" fill="#c8553d">to Boston ✈</text>
-    <text x="268" y="315" font-family="Caveat" font-size="19" fill="#1f6f8b" transform="rotate(-62 268 315)">Panorama Express 🚂</text>
-    <text x="172" y="208" font-family="Caveat" font-size="17" fill="#1f6f8b">mountain trains</text>
-    <text x="250" y="232" font-family="Caveat" font-size="17" fill="#1f6f8b">to Zürich</text>
+    <text x="512" y="146" text-anchor="end" font-family="Caveat" font-size="20" fill="#c8553d">to Boston ✈</text>
+    <text x="318" y="290" font-family="Caveat" font-size="20" fill="#1f6f8b">🚂 Panorama Express</text>
+    <text x="200" y="196" text-anchor="end" font-family="Caveat" font-size="18" fill="#1f6f8b">mountain trains</text>
+    <text x="368" y="178" font-family="Caveat" font-size="18" fill="#1f6f8b">🚆 to Zürich</text>
   </svg>
   <div class="pol" style="left:282px;top:548px;width:116px;height:128px;transform:rotate(-4deg)"><div class="ph" data-bg="wm:Menaggio_Lago_di_Como.jpg|400"></div><div class="cap">Menaggio</div></div>
   <div class="pol" style="left:248px;top:236px;width:104px;height:116px;transform:rotate(5deg)"><div class="ph" data-bg="wm:Kapellbruecke.JPG|400"></div><div class="cap">Lucerne</div></div>
@@ -386,7 +390,7 @@ a{color:var(--lake);font-weight:600}
   </div>
   <div class="content" style="top:500px">
     <div class="info" style="margin-top:0">
-      <div><b>11:30 AM</b>🚘 Private Mercedes transfer with Bellagio Taxi</div>
+      <div><b>11:30 AM</b>🚘 Private Mercedes transfer</div>
       <div><b>~1½ hours</b>Winding lakeside roads to Menaggio</div>
     </div>
     <p style="text-align:center;font-style:italic;color:#5d6b70">Arrive at the hotel around 1:00 PM. Ciao, Lake Como!</p>
@@ -424,7 +428,7 @@ a{color:var(--lake);font-weight:600}
 
 <!-- 9 · HOTEL DU LAC -->
 <div class="page hotel">
-  <div class="ph big" data-bg="https://www.hoteldulacmenaggio.it/wp-content/uploads/2021/11/heade-home-01-1536x1167.jpg"></div>
+  <div class="ph big" data-bg="https://www.hoteldulacmenaggio.it/wp-content/uploads/2021/11/heade-home-01-1024x778.jpg"></div>
   <div class="badge">🏨 Our Hotel · Lake Como</div>
   <div class="row">
     <div class="ph" data-bg="https://www.hoteldulacmenaggio.it/wp-content/uploads/2021/11/home-box-hotel.jpg"></div>
@@ -434,8 +438,8 @@ a{color:var(--lake);font-weight:600}
   <div class="content" style="top:402px">
     <h2>Hotel Du Lac Menaggio</h2>
     <div class="script">Lakefront living, Italian style</div>
-    <span class="nights">Jun 16 – 19 · 3 nights</span>
-    <p>Right on the lakefront in the heart of Menaggio. Step out the door to the lakeside promenade, the piazza, and the ferry dock. The rooftop sky pool is the place to be at sunset, spritz in hand.</p>
+    <span class="nights">Jun 16 – 19 · 3 nights</span> <span class="nights" style="background:var(--terra)">🛏️ Lakefront room · private terrace</span>
+    <p>Your lakefront room has its own <b>private terrace</b>, perfect for a morning cappuccino with a view. The hotel sits in the heart of Menaggio: step out the door to the lakeside promenade, the piazza, and the ferry dock. The rooftop sky pool is the place to be at sunset, spritz in hand.</p>
     <div class="perks"><span>🌊 Lake views</span><span>🏊 Rooftop sky pool</span><span>⛴️ Steps to the ferry</span><span>☕ Piazza cafés</span></div>
     <p style="font-size:12px;margin-top:10px">📍 Via Giuseppe Mazzini 27, Menaggio · <a href="https://www.hoteldulacmenaggio.it/en/" target="_blank" rel="noopener">hotel website</a></p>
   </div>
@@ -461,7 +465,7 @@ a{color:var(--lake);font-weight:600}
 <!-- 11 · BOAT TOUR -->
 <div class="page">
   <div class="mosaic">
-    <div class="ph" data-bg="https://www.lakecomobyboat.it/wp-content/uploads/2024/08/Boat-47-1-scaled.jpg"></div>
+    <div class="ph" data-bg="https://www.lakecomobyboat.it/wp-content/uploads/2024/08/Boat-47-1-1024x683.jpg"></div>
     <div class="ph" data-bg="https://www.lakecomobyboat.it/wp-content/uploads/2023/10/The_unique_villas-2-850x1024.jpg"></div>
     <div class="ph" data-bg="https://www.lakecomobyboat.it/wp-content/uploads/2023/10/Explore_te_gardens-850x1024.jpg"></div>
   </div>
@@ -537,8 +541,8 @@ a{color:var(--lake);font-weight:600}
 </div>
 
 <!-- 15 · LUCERNE OPENER -->
-<div class="page opener nonum" data-bgstage="wm:Luzern_Kapellbrücke_1180623.jpg|1200">
-  <div class="ph" data-bg="wm:Luzern_Kapellbrücke_1180623.jpg|1200"></div><div class="shade"></div>
+<div class="page opener nonum" data-bgstage="wm:Luzern-1170926.jpg|1200">
+  <div class="ph" data-bg="wm:Luzern-1170926.jpg|1000"></div><div class="shade"></div>
   <div class="flag">🇨🇭</div>
   <div class="txt"><div class="chap">Chapter Two</div><h1>Lucerne</h1><div class="sub">Covered bridges, a fairy-tale old town &amp; a spa in the sky</div><div class="when">June 19 – 20 · Lucerne, Switzerland</div></div>
 </div>
@@ -576,9 +580,10 @@ a{color:var(--lake);font-weight:600}
     <div class="kicker">Activity · Travel day</div>
     <h2>Gotthard Panorama Express</h2>
     <div class="script">Part train, part boat, all views 🚂⛴️</div>
-    <p>One of the great scenic journeys of Europe. A first-class panorama train climbs from the palm trees of southern Switzerland up the historic Gotthard line, through spiral tunnels and over dramatic bridges. Then at Flüelen you swap rails for a classic lake steamer and glide across Lake Lucerne, right into town.</p>
-    <div class="info"><div><b>Duration</b>~5½ hours</div><div><b>Arrive</b>2:47 PM</div><div><b>Seat</b>Window, obviously</div></div>
-    <div class="tip"><b>Watch for:</b> the little church at <b>Wassen</b>, which you'll see <i>three times</i> from three different heights as the train loops around the mountain. <b>Reminder:</b> seats open for booking in January!</div>
+    <p>One of Europe's great scenic journeys. A first-class panorama train climbs from the palms of southern Switzerland up the historic Gotthard line, through spiral tunnels and over dramatic bridges. At Flüelen you swap rails for a classic paddle steamer and glide across Lake Lucerne right into town.</p>
+    <div class="info"><div><b>Duration</b>~5½ hours</div><div><b>Arrive</b>2:47 PM</div><div><b>Lunch</b>🍽️ On the steamboat</div></div>
+    <div class="tip" style="background:#e8f3f6;border-color:var(--lake)"><b style="color:var(--lake-d)">🍽️ Scenic lunch on the steamboat:</b> a leisurely lunch on deck or in the elegant dining salon while the cliffs and peaks of Lake Lucerne slide by.</div>
+    <div class="tip"><b>Watch for:</b> the little church at <b>Wassen</b>. You'll see it <i>three times</i>, from three heights, as the train loops around the mountain!</div>
   </div>
 </div>
 
@@ -1056,7 +1061,10 @@ a{color:var(--lake);font-weight:600}
 
 <script>
 (function(){
-  const PW = 520, PH = 720, BAR = 84;
+  const PW = 520, PH = 720;
+  const barH = () => document.getElementById('bar').offsetHeight || 84;
+  const PHONE = Math.min(screen.width, screen.height) < 700;
+  const TOUCH = matchMedia('(hover: none)').matches || 'ontouchstart' in window;
   const pages = Array.from(document.querySelectorAll('#src > .page'));
   const total = pages.length;
   const book = document.getElementById('book');
@@ -1071,7 +1079,8 @@ a{color:var(--lake);font-weight:600}
   const resolve = s => {
     if (s.startsWith('wm:')) {
       const [name, w] = s.slice(3).split('|');
-      return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(name) + '?width=' + (w || 1000);
+      let px = parseInt(w || 1000, 10); if (PHONE) px = Math.min(px, 800);
+      return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(name) + '?width=' + px;
     }
     return s;
   };
@@ -1087,14 +1096,14 @@ a{color:var(--lake);font-weight:600}
   const stateFor = p => single ? p : Math.ceil(p / 2);
 
   function decideSingle() {
-    const vw = innerWidth, vh = innerHeight - BAR;
+    const vw = innerWidth, vh = innerHeight - barH();
     const s2 = Math.min((vw - 40) / (2 * PW), (vh - 20) / PH);
     const s1 = Math.min((vw - 16) / PW, (vh - 20) / PH);
     return s2 < 0.58 * s1;
   }
 
   function fit() {
-    const vw = innerWidth, vh = innerHeight - BAR;
+    const vw = innerWidth, vh = innerHeight - barH();
     const w = single ? PW : 2 * PW;
     let s = Math.min((vw - (single ? 16 : 40)) / w, (vh - 20) / PH);
     s = Math.min(s, 1.4);
@@ -1136,6 +1145,8 @@ a{color:var(--lake);font-weight:600}
       const f = i < cur;
       s.classList.toggle('flipped', f);
       if (!s._anim) s.style.zIndex = f ? i + 1 : N - i;
+      const near = i >= cur - 2 && i <= cur + 1;
+      s.style.display = (near || s._anim) ? '' : 'none';
     });
     let shift = 0;
     if (!single) { if (cur === 0) shift = -PW / 2; else if (cur === N) shift = PW / 2; }
@@ -1149,7 +1160,7 @@ a{color:var(--lake);font-weight:600}
     const s = sheets[idx];
     clearTimeout(s._t); s._anim = true; s.style.zIndex = N + 10 + (++zc);
     cur = nxt; layout();
-    s._t = setTimeout(() => { s._anim = false; s.style.zIndex = idx < cur ? idx + 1 : N - idx; }, 1000);
+    s._t = setTimeout(() => { s._anim = false; s.style.zIndex = idx < cur ? idx + 1 : N - idx; layout(); }, 1000);
     return true;
   }
 
@@ -1166,10 +1177,9 @@ a{color:var(--lake);font-weight:600}
     if (t === cur || jumping) return;
     jumping = true; whoosh();
     (function step() {
-      if (cur === t) { jumping = false; afterMove(); return; }
+      if (cur === t) { jumping = false; afterMove(); lazy(); return; }
       flip(cur < t ? 1 : -1);
-      lazy();
-      setTimeout(step, 90);
+      setTimeout(step, Math.abs(t - cur) > 6 ? 40 : 90);
     })();
   }
 
@@ -1180,6 +1190,7 @@ a{color:var(--lake);font-weight:600}
     else label = cur === 0 ? 'Cover' : cur === N ? 'Back cover' : `Pages ${2 * cur - 1}–${Math.min(2 * cur, total - 2)} of ${total - 2}`;
     ind.textContent = label;
     document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('homebtn').disabled = cur === 0;
     document.getElementById('next').disabled = cur === maxState();
     prog.style.width = (100 * cur / maxState()) + '%';
     hint.style.opacity = cur === 0 ? 1 : 0;
@@ -1188,7 +1199,7 @@ a{color:var(--lake);font-weight:600}
     // ambient background follows the chapter
     for (let p = Math.min(single ? vp : 2 * cur, total - 1); p >= 0; p--) {
       const b = pages[p].dataset.bgstage;
-      if (b) { const u = `url("${resolve(b)}")`; if (bgphoto.style.backgroundImage !== u) bgphoto.style.backgroundImage = u; break; }
+      if (b && !PHONE) { const u = `url("${resolve(b)}")`; if (bgphoto.style.backgroundImage !== u) bgphoto.style.backgroundImage = u; break; }
     }
   }
 
@@ -1199,9 +1210,9 @@ a{color:var(--lake);font-weight:600}
       el.removeAttribute('data-bg');
     });
   }
-  function lazy() { const vp = visiblePage(); for (let p = vp - 3; p <= vp + 6; p++) loadPage(p); }
+  function lazy() { const vp = visiblePage(); for (let p = vp - 2; p <= vp + (single ? 3 : 5); p++) loadPage(p); }
   // after a moment, quietly preload the rest so jumping around is smooth
-  setTimeout(() => { let p = 0; (function tick() { if (p >= total) return; loadPage(p++); setTimeout(tick, 250); })(); }, 3000);
+  if (!TOUCH) setTimeout(() => { let p = 0; (function tick() { if (p >= total) return; loadPage(p++); setTimeout(tick, 250); })(); }, 3000);
 
   function pageFromHash() {
     const m = location.hash.match(/page-(\d+)/);
@@ -1223,6 +1234,7 @@ a{color:var(--lake);font-weight:600}
   document.getElementById('next').onclick = next;
   document.getElementById('prev').onclick = prev;
   document.getElementById('tocbtn').onclick = () => goTo(3);
+  document.getElementById('homebtn').onclick = () => goTo(0);
   const snd = document.getElementById('snd');
   const paintSnd = () => snd.textContent = muted ? '🔇' : '🔊';
   paintSnd();
