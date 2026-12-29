@@ -1263,12 +1263,22 @@ a{color:var(--lake);font-weight:600}
   function goTo(p) {
     const t = Math.min(stateFor(p), maxState());
     if (t === cur || jumping) return;
+    // jump straight to the page next to the target (no animation, nothing extra rendered),
+    // then do one real page flip. Flipping through every page in between used to put
+    // dozens of 3D pages on screen at once and could crash phone browsers.
+    const dir = t > cur ? 1 : -1;
+    if (Math.abs(t - cur) > 1) {
+      book.classList.add('noanim');
+      sheets.forEach(s => { clearTimeout(s._t); s._anim = false; });
+      cur = t - dir; layout(); lazy();
+      void book.offsetWidth;
+      book.classList.remove('noanim');
+    }
     jumping = true;
-    (function step() {
-      if (cur === t) { jumping = false; afterMove(); lazy(); return; }
-      flip(cur < t ? 1 : -1);
-      setTimeout(step, Math.abs(t - cur) > 6 ? 40 : 90);
-    })();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      flip(dir); afterMove();
+      setTimeout(() => { jumping = false; }, 350);
+    }));
   }
 
   function update(initial) {
@@ -1373,7 +1383,7 @@ a{color:var(--lake);font-weight:600}
   // ---------- countdown ----------
   const target = new Date('2027-06-15T18:00:00-04:00').getTime();
   // currency: refresh to today's rates when online (falls back to the printed ones)
-  fetch('https://api.frankfurter.app/latest?from=USD&to=EUR,CHF').then(r => r.json()).then(d => {
+  fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,CHF').then(r => r.json()).then(d => {
     const e = d.rates.EUR, c = d.rates.CHF, $ = id => document.getElementById(id);
     $('fx-eur').textContent = '€' + e.toFixed(2); $('fx-chf').textContent = 'CHF ' + c.toFixed(2);
     $('fx-e10').textContent = '$' + (10 / e).toFixed(2); $('fx-c10').textContent = '$' + (10 / c).toFixed(2);
