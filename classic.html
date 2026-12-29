@@ -21,6 +21,8 @@ html,body{height:auto!important;overflow:auto!important;overflow-x:hidden!import
 #cbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;z-index:100;padding:6px;border-radius:999px;background:rgba(15,28,33,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #cbar a{font:600 13px 'Poppins',sans-serif;color:#fff;text-decoration:none;height:38px;display:flex;align-items:center;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);white-space:nowrap}
 #cbar a.flip{background:var(--terra,#c8553d);border-color:var(--terra,#c8553d)}
+#menu{padding-bottom:calc(70px + env(safe-area-inset-bottom))!important}
+#cbar{z-index:310}
 #loading{color:#ffe2ad;font:28px 'Caveat',cursive;text-align:center;padding-top:40vh}
 @media (max-width:400px){#cbar a{padding:0 11px;font-size:12px}}
 </style>
@@ -30,15 +32,17 @@ html,body{height:auto!important;overflow:auto!important;overflow-x:hidden!import
 <div id="scroll" class="single"></div>
 <div id="cbar">
   <a href="#top" id="c-top">⏮ Top</a>
-  <a href="#page-5" id="c-toc">☰ Contents</a>
+  <a href="#page-5" id="c-toc" aria-haspopup="dialog">☰ Contents</a>
   <a href="index.html" class="flip" id="c-flip">📖 Flip book</a>
 </div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Contents"><div class="panel"><div class="mh"><h3>Contents</h3><button class="x" aria-label="Close">✕</button></div><ul class="toc"></ul></div></div>
 <script>
 (async function(){
   const PW = 520, PH = 720;
   const PHONE = Math.min(screen.width, screen.height) < 700;
   if (PHONE) document.documentElement.classList.add('phone');
   const wrap = document.getElementById('scroll');
+  const $ = id => document.getElementById(id);
 
   let doc;
   try {
@@ -102,12 +106,28 @@ html,body{height:auto!important;overflow:auto!important;overflow-x:hidden!import
   const go = n => { const s = slots[Math.max(0, Math.min(n, total - 1))]; s.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', n ? '#page-' + n : location.pathname); };
   wrap.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) go(parseInt(g.dataset.goto, 10)); });
   document.getElementById('c-top').onclick = e => { e.preventDefault(); go(0); };
-  document.getElementById('c-toc').onclick = e => { e.preventDefault(); go(5); };
+  // contents pop-up menu (same as the flip book): jumps straight to a chapter
+  const menu = $('menu'), mlist = menu.querySelector('.toc');
+  mlist.innerHTML = wrap.querySelector('#tocpage .toc').innerHTML;
+  const nowPage = () => { let n = 0; slots.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) n = i; }); return n; };
+  const openMenu = () => {
+    const vp = nowPage(); let here = null;
+    mlist.querySelectorAll('li').forEach(li => { li.classList.remove('here'); if (+li.dataset.goto <= vp) here = li; });
+    if (here && vp > 0) here.classList.add('here');
+    menu.classList.add('open');
+  };
+  const closeMenu = () => menu.classList.remove('open');
+  menu.addEventListener('click', e => {
+    const g = e.target.closest('[data-goto]');
+    if (g) { e.stopPropagation(); closeMenu(); go(parseInt(g.dataset.goto, 10)); return; }
+    if (e.target === menu || e.target.closest('.x')) closeMenu();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  $('c-toc').onclick = e => { e.preventDefault(); menu.classList.contains('open') ? closeMenu() : openMenu(); };
   const m = location.hash.match(/page-(\d+)/); if (m) setTimeout(() => slots[Math.min(+m[1], total - 1)].scrollIntoView(), 50);
 
   // countdown
   const target = new Date('2027-06-15T18:00:00-04:00').getTime();
-  const $ = id => document.getElementById(id);
   function tick() {
     const diff = target - Date.now(), box = $('cdbox'); if (!box) return;
     if (diff <= 0) { box.innerHTML = '<div style="width:auto;padding:8px 16px"><b style="font-size:20px">Bon voyage! ✈️</b></div>'; return; }
