@@ -249,7 +249,6 @@ a{color:var(--lake);font-weight:600}
   <button id="homebtn" class="pill" aria-label="Back to cover">⏮ Cover</button>
   <button id="tocbtn" class="pill" aria-label="Contents">☰ Contents</button>
   <div id="ind">Cover</div>
-  <button id="snd" class="pill" aria-label="Toggle page sound">🔊</button>
   <button id="next" aria-label="Next page">›</button>
 </div>
 <div id="prog"></div>
@@ -1163,7 +1162,6 @@ a{color:var(--lake);font-weight:600}
   const hint = document.getElementById('hint');
   const bgphoto = document.getElementById('bgphoto');
   let single = null, sheets = [], N = 0, cur = 0, zc = 0, opened = false;
-  let muted = localStorage.getItem('mra-muted') === '1';
 
   const resolve = s => {
     if (s.startsWith('wm:')) {
@@ -1253,8 +1251,8 @@ a{color:var(--lake);font-weight:600}
     return true;
   }
 
-  function next() { if (flip(1)) { whoosh(); afterMove(); } }
-  function prev() { if (flip(-1)) { whoosh(); afterMove(); } }
+  function next() { if (flip(1)) afterMove(); }
+  function prev() { if (flip(-1)) afterMove(); }
   function afterMove() {
     update();
     if (!opened && cur > 0) { opened = true; setTimeout(confetti, 350); }
@@ -1264,7 +1262,7 @@ a{color:var(--lake);font-weight:600}
   function goTo(p) {
     const t = Math.min(stateFor(p), maxState());
     if (t === cur || jumping) return;
-    jumping = true; whoosh();
+    jumping = true;
     (function step() {
       if (cur === t) { jumping = false; afterMove(); lazy(); return; }
       flip(cur < t ? 1 : -1);
@@ -1335,10 +1333,6 @@ a{color:var(--lake);font-weight:600}
   document.getElementById('prev').onclick = prev;
   document.getElementById('tocbtn').onclick = () => goTo(5);
   document.getElementById('homebtn').onclick = () => goTo(0);
-  const snd = document.getElementById('snd');
-  const paintSnd = () => snd.textContent = muted ? '🔇' : '🔊';
-  paintSnd();
-  snd.onclick = () => { muted = !muted; localStorage.setItem('mra-muted', muted ? '1' : '0'); paintSnd(); };
   document.addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('[contenteditable],input')) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
@@ -1355,22 +1349,6 @@ a{color:var(--lake);font-weight:600}
     tx = null;
   }, { passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => build(false), 120); });
-
-  // ---------- page-turn sound ----------
-  let actx;
-  function whoosh() {
-    if (muted) return;
-    try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      const len = Math.floor(actx.sampleRate * 0.38);
-      const buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) { const t = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.2) * Math.min(1, t * 9); }
-      const src = actx.createBufferSource(); src.buffer = buf;
-      const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 0.7;
-      const g = actx.createGain(); g.gain.value = 0.22;
-      src.connect(f); f.connect(g); g.connect(actx.destination); src.start();
-    } catch (_) {}
-  }
 
   // ---------- confetti ----------
   function confetti() {
