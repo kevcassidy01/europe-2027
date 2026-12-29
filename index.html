@@ -136,6 +136,13 @@ a{color:var(--lake);font-weight:600}
 /* about page */
 .facts{position:absolute;left:34px;right:34px;background:#fff;border:1px dashed #d8c9a8;border-radius:12px;padding:12px 16px}
 .facts h3{font-size:16px;margin-bottom:4px}
+.fxcard{position:absolute;left:34px;right:34px;top:494px;background:#fff;border:1px solid #e6dcc6;border-radius:12px;padding:9px 14px 11px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.fxh{font:700 13px 'Poppins',sans-serif;color:#1f2a30;display:flex;justify-content:space-between;align-items:baseline}
+.fxh i{font:italic 400 10.5px 'Lora',serif;color:#8a8170}
+.fxg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:7px}
+.fxg div{background:var(--paper);border-radius:8px;padding:5px 6px;text-align:center}
+.fxg span{display:block;font:600 9.5px 'Poppins',sans-serif;letter-spacing:.06em;color:var(--terra)}
+.fxg b{font:700 16px 'Playfair Display',serif;color:var(--lake-d)}
 .facts li{font-size:12.3px;line-height:1.45;margin:3px 0 3px 16px}
 
 /* boarding pass */
@@ -209,6 +216,8 @@ a{color:var(--lake);font-weight:600}
 .pack input{accent-color:var(--leaf);width:17px;height:17px;flex:none;cursor:pointer}
 .pack input:checked+span{text-decoration:line-through;color:#a59c88}
 .phrase{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #e0d5bd;font-size:12.8px}
+.phrasebook .phrase{padding:5px 0}
+.phrasebook .fxcard{top:480px}
 .phrase b{color:var(--lake);font-family:'Playfair Display',serif;font-size:14px;text-align:right}
 .lines{background:repeating-linear-gradient(180deg,transparent 0 29px,#d9cdb3 29px 30px);min-height:150px;font-family:'Caveat',cursive;font-size:22px;line-height:30px;color:#2c4a63;outline:none;padding:0 4px;cursor:text}
 .lines:empty::before{content:attr(data-ph);color:#b3a88f}
@@ -293,6 +302,7 @@ a{color:var(--lake);font-weight:600}
     <p style="font-size:14px">This book is your guide to ten days of lake breezes in Italy, train rides through the Swiss Alps, spa days, mountain tops, and a lot of pasta and chocolate along the way.</p>
     <p style="font-size:14px">Turn the pages, dream a little, and start packing. <span class="hl">You've earned every single minute of this.</span></p>
     <div style="font-family:'Caveat';font-size:28px;color:var(--terra);margin-top:14px">Happy Retirement! With so much love ❤️</div>
+    <div style="font-family:'Caveat';font-size:30px;color:var(--lake-d);text-align:right;margin-top:-4px">From Kevin &amp; Olivia</div>
     <div style="text-align:center;margin-top:16px;font:600 10px 'Poppins';letter-spacing:.24em;color:#8a8170">COUNTDOWN TO TAKEOFF</div>
     <div class="cd" id="cdbox"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div><div><b id="cd-m">0</b><span>mins</span></div><div><b id="cd-s">0</b><span>secs</span></div></div>
   </div>
@@ -1056,7 +1066,7 @@ a{color:var(--lake);font-weight:600}
     <label><input type="checkbox" data-p="2"><span>Swimsuit for the sky pool &amp; Villa Honegg</span></label>
     <label><input type="checkbox" data-p="3"><span>Warm fleece/jacket for the Jungfraujoch ❄️</span></label>
     <label><input type="checkbox" data-p="4"><span>Comfy walking shoes (cobblestones!)</span></label>
-    <label><input type="checkbox" data-p="5"><span>Something fancy for the celebration dinner 👗</span></label>
+    <label><input type="checkbox" data-p="5"><span>Something nice for the celebration dinner 👗</span></label>
     <label><input type="checkbox" data-p="6"><span>Plug adapters (Italy: Type L · Swiss: Type J)</span></label>
     <label><input type="checkbox" data-p="7"><span>Sunglasses, sun hat &amp; sunscreen</span></label>
     <label><input type="checkbox" data-p="8"><span>Light rain jacket (mountain weather!)</span></label>
@@ -1068,7 +1078,7 @@ a{color:var(--lake);font-weight:600}
 </div>
 
 <!-- 41 · PHRASEBOOK -->
-<div class="page">
+<div class="page phrasebook">
   <div class="content" style="top:40px">
     <div class="kicker">Speak like a local</div>
     <h2>Mom's Phrasebook 🗣️</h2>
@@ -1085,7 +1095,16 @@ a{color:var(--lake);font-weight:600}
     <div class="phrase"><span>Goodbye</span><b>Uf Widerluege</b></div>
     <div class="phrase"><span>I'm retired!</span><b>Ich bin pensioniert! 🎉</b></div>
   </div>
-  <div class="facts" style="top:572px">
+  <div class="fxcard">
+    <div class="fxh">💱 Money cheat sheet <i id="fx-date">rates as of Dec 29, 2026</i></div>
+    <div class="fxg">
+      <div><span>$1 =</span><b id="fx-eur">€0.94</b></div>
+      <div><span>$1 =</span><b id="fx-chf">CHF 0.87</b></div>
+      <div><span>€10 ≈</span><b id="fx-e10">$10.66</b></div>
+      <div><span>CHF 10 ≈</span><b id="fx-c10">$11.54</b></div>
+    </div>
+  </div>
+  <div class="facts" style="top:584px;padding:8px 16px">
     <h3>Handy to know 💡</h3>
     <ul>
       <li>Italy uses the <b>euro (€)</b> and Switzerland uses the <b>Swiss franc (CHF)</b>. Cards work almost everywhere.</li>
@@ -1374,6 +1393,14 @@ a{color:var(--lake);font-weight:600}
 
   // ---------- countdown ----------
   const target = new Date('2027-06-15T18:00:00-04:00').getTime();
+  // currency: refresh to today's rates when online (falls back to the printed ones)
+  fetch('https://api.frankfurter.app/latest?from=USD&to=EUR,CHF').then(r => r.json()).then(d => {
+    const e = d.rates.EUR, c = d.rates.CHF, $ = id => document.getElementById(id);
+    $('fx-eur').textContent = '€' + e.toFixed(2); $('fx-chf').textContent = 'CHF ' + c.toFixed(2);
+    $('fx-e10').textContent = '$' + (10 / e).toFixed(2); $('fx-c10').textContent = '$' + (10 / c).toFixed(2);
+    $('fx-date').textContent = 'rates as of ' + new Date(d.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }).catch(() => {});
+
   function tick() {
     const diff = target - Date.now();
     const box = document.getElementById('cdbox');
